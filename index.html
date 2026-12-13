@@ -1,116 +1,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HisCookie - Content Creator</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Cookie's Websites — modern, custom websites designed around your vision.">
+  <title>Cookie's Websites — Websites made to stand out</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: #111111;
+      --surface-2: #171717;
+      --text: #f5f5f5;
+      --muted: #a4a4a4;
+      --line: rgba(255,255,255,.12);
+      --accent: #ffffff;
+      --accent-text: #090909;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; transition: background .3s ease, color .3s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--surface-2); font-size: 17px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 999px; width: 40px; height: 40px; cursor: pointer;
+    }
+    .menu-btn { display: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 19px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--line); transition: transform .2s ease, opacity .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .hero { padding: 112px 0 94px; position: relative; overflow: hidden; }
+    .hero:before {
+      content: ""; position: absolute; width: 540px; height: 540px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.10), transparent 68%);
+      top: -240px; right: -120px; pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--muted); padding: 7px 12px; border-radius: 999px;
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); display: inline-block; }
+    h1 { font-size: clamp(48px, 8vw, 88px); line-height: .98; letter-spacing: -.075em; max-width: 850px; margin: 26px 0 22px; }
+    .outline { color: transparent; -webkit-text-stroke: 1px var(--text); }
+    .hero-copy { max-width: 570px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 48px; color: var(--muted); font-size: 12px; }
+    .section { padding: 86px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .kicker { color: var(--muted); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.06em; margin: 10px 0 0; }
+    .section-intro { color: var(--muted); max-width: 390px; font-size: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      border: 1px solid var(--line); background: var(--surface); border-radius: 20px;
+      padding: 25px; box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--text) 35%, transparent); }
+    .card-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--surface-2); font-size: 19px; }
+    .card h3 { margin: 20px 0 8px; font-size: 18px; letter-spacing: -.03em; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .pricing { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; align-items: stretch; }
+    .price-card { position: relative; display: flex; flex-direction: column; min-height: 330px; }
+    .price-card.featured { border-color: var(--text); }
+    .popular { position: absolute; top: 17px; right: 17px; font-size: 9px; text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--line); padding: 5px 8px; border-radius: 999px; color: var(--muted); }
+    .tier { color: var(--muted); text-transform: uppercase; letter-spacing: .13em; font-size: 10px; }
+    .price { font-size: 42px; font-weight: 760; letter-spacing: -.07em; margin: 13px 0 3px; }
+    .price small { font-size: 14px; letter-spacing: 0; color: var(--muted); font-weight: 500; }
+    .price-desc { color: var(--muted); font-size: 12px; min-height: 42px; }
+    .features { list-style: none; padding: 0; margin: 18px 0 22px; color: var(--muted); font-size: 12px; }
+    .features li { margin: 9px 0; }
+    .features li:before { content: "✓"; color: var(--text); margin-right: 9px; }
+    .price-card .btn { margin-top: auto; width: 100%; }
+    .note { color: var(--muted); font-size: 11px; margin-top: 18px; }
+    .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
+    .step { counter-increment: step; }
+    .step-number { color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .step-number:before { content: "0" counter(step) " / "; color: var(--text); }
+    .examples {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px;
+    }
+    .example-panel {
+      min-height: 250px; border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+      background: linear-gradient(135deg, var(--surface-2), var(--surface));
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative;
+    }
+    .example-panel:after {
+      content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid var(--line);
+      border-radius: 50%; right: -65px; bottom: -130px; box-shadow: 0 0 0 25px color-mix(in srgb, var(--line) 45%, transparent), 0 0 0 50px color-mix(in srgb, var(--line) 25%, transparent);
+    }
+    .example-panel h3 { font-size: 26px; letter-spacing: -.05em; max-width: 360px; margin: 12px 0; }
+    .example-panel p { color: var(--muted); font-size: 13px; max-width: 360px; }
+    .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    details { border: 1px solid var(--line); background: var(--surface); border-radius: 15px; padding: 18px 20px; }
+    summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+    details p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+    .cta {
+      border: 1px solid var(--line); background: var(--surface); border-radius: 24px;
+      padding: clamp(28px, 6vw, 58px); display: flex; justify-content: space-between; align-items: center; gap: 25px;
+    }
+    .cta h2 { max-width: 600px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .reveal:not(.visible) { opacity: 0; transform: translateY(28px) scale(.98); }
+    .reveal.visible { animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--d,0) * 90ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px) scale(.98); } }
+    /* text reveal */
+    .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .08em .14em; margin: 0 -.08em -.14em; }
+    .wi { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: left bottom; transition: transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 70ms); }
+    .in .wi, .visible .wi { transform: none; }
+    /* text state swap */
+    .sw { display: inline-block; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s, filter .35s; }
+    .sw.leave { transform: translateY(-70%); opacity: 0; filter: blur(4px); }
+    .sw.enter { transform: translateY(70%); opacity: 0; filter: blur(4px); transition: none; }
+    .swap-word {
+      color: transparent; -webkit-text-stroke: 1px var(--text);
+      background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%) 100% 0 / 250% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; animation: shimmer 3.4s ease-in-out infinite;
+    }
+    /* shimmer text */
+    .hero-note, .popular {
+      background: linear-gradient(100deg, var(--muted) 40%, #fff 50%, var(--muted) 60%) 100% 0 / 250% 100% no-repeat;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3.2s linear infinite;
+    }
+    @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+    /* button text roll */
+    .btn { position: relative; overflow: hidden; cursor: pointer; }
+    .btn:active { transform: scale(.97); }
+    .roll { display: inline-grid; overflow: hidden; line-height: 1.4; }
+    .roll > span { grid-area: 1 / 1; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+    .roll > span:last-child { transform: translateY(110%); }
+    .btn:hover .roll > span:first-child { transform: translateY(-110%); }
+    .btn:hover .roll > span:last-child { transform: none; }
+    /* number pop */
+    .num { display: inline-block; font-variant-numeric: tabular-nums; }
+    .num.pop { animation: pop .55s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes pop { 40% { transform: scale(1.28); } }
+    /* ambient */
+    .hero:before { animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes drift { to { transform: translate(-60px, 50px) scale(1.15); } }
+    .dot { animation: pulse 2s ease-out infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.5); } 100% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    /* brief form: success + error states */
+    .cta { display: grid; grid-template-columns: 1fr auto; }
+    .brief { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 24px; --c: var(--line); }
+    .brief-label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .brief-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .brief-row input {
+      flex: 1 1 260px; min-width: 0; background: var(--surface-2); color: var(--text); border: 1px solid var(--c);
+      border-radius: 999px; padding: 13px 18px; font: inherit; font-size: 14px; outline: none; transition: border-color .25s;
+    }
+    .brief-row input:focus { border-color: var(--text); }
+    .brief-btn { min-width: 176px; gap: 0; transition: transform .2s, background .3s, border-color .3s, color .3s; }
+    .brief.ok { --c: #4ade80; } .brief.err { --c: #ff6b6b; }
+    .brief.ok .brief-btn { background: #4ade80; border-color: #4ade80; color: #06210f; }
+    .brief.err .brief-btn { background: #ff6b6b; border-color: #ff6b6b; color: #2b0707; }
+    .brief.err .brief-row { animation: shake .5s; }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-9px); } 30% { transform: translateX(8px); } 45% { transform: translateX(-6px); } 60% { transform: translateX(5px); } 75% { transform: translateX(-2px); } }
+    .chk { width: 0; height: 18px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: width .3s, margin .3s; }
+    .chk path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+    .brief.ok .chk { width: 18px; margin-left: 8px; }
+    .brief.ok .chk path { animation: draw .45s .1s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .brief-msg { min-height: 20px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+    .brief.ok .brief-msg { color: #4ade80; } .brief.err .brief-msg { color: #ff6b6b; }
+    @media (max-width: 650px) { .cta { grid-template-columns: 1fr; } }
+    /* polish pass */
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero:after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx,70%) var(--my,30%), rgba(255,255,255,.07), transparent 60%); }
+    #bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: var(--text); transform-origin: left; transform: scaleX(var(--p,0)); z-index: 40; }
+    .nav-links a { position: relative; }
+    .nav-links a:after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+    .nav-links a:hover:after { transform: scaleX(1); transform-origin: left; }
+    .marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+    .marquee + .section { border-top: 0; }
+    .track { display: flex; width: max-content; animation: marq 30s linear infinite; }
+    .marquee:hover .track { animation-play-state: paused; }
+    .track span { padding-right: 48px; font-size: clamp(24px, 3.6vw, 44px); font-weight: 750; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px var(--muted); white-space: nowrap; transition: color .3s; }
+    .track span:hover { color: var(--text); }
+    .track span:after { content: "✦"; margin-left: 48px; font-size: .5em; vertical-align: middle; -webkit-text-stroke: 0; color: var(--muted); }
+    @keyframes marq { to { transform: translateX(-50%); } }
+    .card { position: relative; isolation: isolate; overflow: hidden; }
+    .card:before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none; background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.09), transparent 65%); }
+    .card:hover:before { opacity: 1; }
+    .card:hover { transform: perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px); }
+    @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    @keyframes spin { to { --a: 360deg; } }
+    .price-card.featured { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a), rgba(255,255,255,.08) 0 60%, #fff 85%, rgba(255,255,255,.08)) border-box; }
+    .price-card.featured.visible { animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards, spin 4s linear infinite; }
+    summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; font-size: 18px; line-height: 1; transition: transform .3s; }
+    details[open] summary:after { transform: rotate(45deg); }
+    details { transition: border-color .3s; } details:hover, details[open] { border-color: color-mix(in srgb, var(--text) 30%, transparent); }
+    details[open] p { animation: fade .4s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(-6px); } }
+    @media (max-width: 900px) {
+      .pricing { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav-inner { height: 66px; }
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-actions .nav-cta { display: none; }
+      .hero { padding: 82px 0 70px; }
+      .hero-copy { font-size: 15px; }
+      .section { padding: 66px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 15px; }
+      .grid-3, .pricing, .process, .examples, .faq { grid-template-columns: 1fr; }
+      .price-card { min-height: 0; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-    <div id="cookies-container"></div>
-    
-    <header>
-        <div class="profile-container">
-            <img src="channels4_profile (1).jpg" alt="HisCookie Profile Picture" onerror="this.src='https://placehold.co/200x200/8a2be2/white?text=HisCookie'">
-        </div>
-        <h1>HisCookie</h1>
-        <p class="tagline">Creating content that's sweet like cookies!</p>
-        
-        <div class="social-links">
-            <a href="https://www.youtube.com/@HisCookieOFFICIAL" class="social-link youtube" target="_blank">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://www.tiktok.com/@hiscookie" class="social-link tiktok" target="_blank">
-                <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://discord.gg/dks6ggCyED" class="social-link discord" target="_blank">
-                <i class="fab fa-discord"></i>
-            </a>
-        </div>
-    </header>
-    
-    <div class="container">
-        <section class="about">
-            <h2 class="section-title">About Me</h2>
-            <p>Welcome to my official website! I'm HisCookie, a content creator who loves making gaming videos, entertaining my audience, and building a community of awesome people. Join me on my adventures through various games and let's have some fun together!</p>
-            <p>Make sure to subscribe to my YouTube channel, follow me on TikTok, and join our Discord community to stay updated with all the latest content and events!</p>
-        </section>
-        
-        <h2 class="section-title">My Platforms</h2>
-        <div class="platform-highlights">
-            <div class="platform-item">
-                <div class="platform-icon">
-                    <i class="fab fa-youtube"></i>
-                </div>
-                <div class="platform-name">YouTube</div>
-                <p>Subscribe for gaming content and more!</p>
-                <a href="https://www.youtube.com/@HisCookieOFFICIAL" target="_blank" class="platform-btn">Visit Channel</a>
-            </div>
-            <div class="platform-item">
-                <div class="platform-icon">
-                    <i class="fab fa-tiktok"></i>
-                </div>
-                <div class="platform-name">TikTok</div>
-                <p>Follow for short-form content!</p>
-                <a href="https://www.tiktok.com/@hiscookie" target="_blank" class="platform-btn">Follow Me</a>
-            </div>
-            <div class="platform-item">
-                <div class="platform-icon">
-                    <i class="fab fa-discord"></i>
-                </div>
-                <div class="platform-name">Discord</div>
-                <p>Join our community!</p>
-                <a href="https://discord.gg/dks6ggCyED" target="_blank" class="platform-btn">Join Server</a>
-            </div>
-        </div>
-        
-        <h2 class="section-title">My Content</h2>
-        <div class="content-grid">
-            <div class="content-card">
-                <div class="card-icon">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Gaming Videos</h3>
-                    <p>Watch me play through the latest games, provide tips and tricks, and have hilarious moments with friends.</p>
-                </div>
-            </div>
-            <div class="content-card">
-                <div class="card-icon">
-                    <i class="fas fa-video"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Live Streams</h3>
-                    <p>Join me for live streaming sessions where we interact, play games together, and have a great time.</p>
-                </div>
-            </div>
-            <div class="content-card">
-                <div class="card-icon">
-                    <i class="fas fa-film"></i>
-                </div>
-                <div class="card-content">
-                    <h3>Short Content</h3>
-                    <p>Check out my TikTok for short, entertaining clips from my streams and videos.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="cookie-counter">
-            <h2 class="section-title">Cookie Jar</h2>
-            <div class="counter-container">
-                <div class="counter" id="cookieCounter">0</div>
-                <div class="counter-label">Cookies Collected</div>
-                <button class="cookie-btn" id="addCookie">Grab a Cookie!</button>
-            </div>
-        </div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Cookie's Websites home">
+        <span class="brand-mark">C.</span><span>Cookie's Websites</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order a website ↗</a>
+        <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
     </div>
-    
-    <footer>
-        <p>© 2023 HisCookie | All Rights Reserved</p>
-        <p>Designed with ❤️ for the Cookie community</p>
-    </footer>
+  </header>
 
-    <script src="script.js"></script>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span> Independent website design</span>
+        <h1>Websites made<br>to <span class="swap-word sw" id="swapWord">stand out.</span></h1>
+        <p class="hero-copy">Custom website design with a clean look, thoughtful details, and smooth interactions. Tell us your idea — we'll help bring it to life.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Start your project ↗</a>
+          <a class="btn btn-secondary" href="#pricing">Explore pricing ↓</a>
+        </div>
+        <p class="hero-note">CUSTOM DESIGN &nbsp;·&nbsp; FRONTEND DEVELOPMENT &nbsp;·&nbsp; WEBSITE ANIMATIONS</p>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span></div></div>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">What we do</div><h2>Simple idea.<br>Careful execution.</h2></div>
+          <p class="section-intro">We focus on the visual side of the web: useful layouts, a consistent style, and details that make a site feel finished.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal"><div class="card-icon">✳</div><h3>Custom website design</h3><p>A website shaped around your brand, goals, preferred colors, and references — not a one-size-fits-all look.</p></article>
+          <article class="card reveal"><div class="card-icon">⌘</div><h3>Frontend development</h3><p>Responsive website interfaces built to look good and work smoothly across desktop, tablet, and mobile.</p></article>
+          <article class="card reveal"><div class="card-icon">✧</div><h3>Website animations</h3><p>Subtle motion, transitions, hover effects, and visual touches that add character without getting in the way.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Straightforward pricing</div><h2>Choose your level.</h2></div>
+          <p class="section-intro">Package prices are shown in euros. Choose the level that best matches the website you have in mind.</p>
+        </div>
+        <div class="pricing">
+          <article class="card price-card reveal">
+            <div class="tier">01 / Starter</div><div class="price">€<span class="num" data-count="25">25</span></div>
+            <p class="price-desc">A clean, regular website with a few visual effects.</p>
+            <ul class="features"><li>Simple custom design</li><li>Essential sections</li><li>Light animations</li><li>Responsive layout</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Starter ↗</a>
+          </article>
+          <article class="card price-card reveal">
+            <div class="tier">02 / Standard</div><div class="price">€<span class="num" data-count="45">45</span></div>
+            <p class="price-desc">A medium-sized website with more detail and interaction.</p>
+            <ul class="features"><li>More custom sections</li><li>Enhanced visual design</li><li>More animations and effects</li><li>Responsive layout</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Standard ↗</a>
+          </article>
+          <article class="card price-card featured reveal">
+            <span class="popular">Most detailed</span>
+            <div class="tier">03 / Premium</div><div class="price">€<span class="num" data-count="75">75</span></div>
+            <p class="price-desc">A highly polished website with richer visuals and motion.</p>
+            <ul class="features"><li>More elaborate design</li><li>Custom visual details</li><li>Advanced frontend effects</li><li>Responsive layout</li></ul>
+            <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Premium ↗</a>
+          </article>
+          <article class="card price-card reveal">
+            <div class="tier">04 / Custom</div><div class="price">€<span class="num" data-count="100">100</span><small>+</small></div>
+            <p class="price-desc">For especially complex or demanding website requests.</p>
+            <ul class="features"><li>Complex design requirements</li><li>More involved frontend work</li><li>Custom effects and details</li><li>Quote confirmed before work</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Discuss your project ↗</a>
+          </article>
+        </div>
+        <p class="note">Prices are for the listed design levels. Complex custom requests are assessed before work begins. Backend functionality, domains, hosting, and ongoing updates are not included unless separately agreed.</p>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">The process</div><h2>From idea to website.</h2></div>
+          <p class="section-intro">A clear process helps us understand what you want before we start designing.</p>
+        </div>
+        <div class="process">
+          <article class="card step reveal"><div class="step-number">Tell us your idea</div><h3>Share your vision</h3><p>Send your preferred colors, examples, pages, effects, and any details that matter to you.</p></article>
+          <article class="card step reveal"><div class="step-number">Choose your package</div><h3>Confirm the scope</h3><p>We'll discuss the design level, requirements, and any extra costs before work begins.</p></article>
+          <article class="card step reveal"><div class="step-number">Receive your website</div><h3>Review the result</h3><p>Your website is delivered as agreed. Four free design changes are available within three days after delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="examples">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Find your direction</div><h2>Your style, your website.</h2></div>
+          <p class="section-intro">Have a reference in mind? Send it over. If you're not sure yet, browse the examples in our Discord server.</p>
+        </div>
+        <div class="examples">
+          <div class="example-panel reveal">
+            <div class="kicker">01 / Bring a reference</div>
+            <div><h3>Show us what inspires you.</h3><p>Share a screenshot, image, link, color palette, or even a rough sketch. It helps us understand your vision.</p></div>
+          </div>
+          <div class="example-panel reveal">
+            <div class="kicker">02 / Explore ideas</div>
+            <div><h3>Not sure what you want?</h3><p>Visit the examples channel in our Discord for website styles, effects, and animation inspiration.</p><a class="btn btn-secondary" style="width:max-content;margin-top:12px;position:relative;z-index:1" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Browse Discord ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Good to know</div><h2>Frequently asked.</h2></div>
+        </div>
+        <div class="faq">
+          <details class="reveal"><summary>Do you provide custom domains?</summary><p>No. Custom domains are not provided. Customers are responsible for purchasing and renewing their own domains. If you need help changing a domain on a GitHub website, open a support ticket.</p></details>
+          <details class="reveal"><summary>Are backend features included?</summary><p>Our current services focus on frontend design and development. Backend systems such as accounts, databases, admin panels, and payment processing are not included unless separately agreed.</p></details>
+          <details class="reveal"><summary>Do I get free design changes?</summary><p>Yes. You receive four free design changes after delivery. They must be requested within three days of delivery. Further changes may cost extra.</p></details>
+          <details class="reveal"><summary>Are updates included?</summary><p>Ongoing updates and maintenance are not automatically included. Their price depends on the requested work, and any extra cost is confirmed before work starts.</p></details>
+          <details class="reveal"><summary>How do I order?</summary><p>Join our Discord server and open a support ticket. Include your preferred colors, examples, pages, and the effects or animations you want.</p></details>
+          <details class="reveal"><summary>Can I get a refund after delivery?</summary><p>Refunds are generally not available after the finished digital product has been delivered, subject to mandatory consumer rights and applicable law. Contact support if there is a problem with your product.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div><div class="kicker">Have a project in mind?</div><h2>Let's make something<br>worth looking at.</h2></div>
+          <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Join our Discord ↗</a>
+          <form class="brief" id="brief" novalidate>
+            <label class="brief-label" for="idea">Quick start: describe your idea and copy a ready-to-paste message for your support ticket.</label>
+            <div class="brief-row">
+              <input id="idea" type="text" maxlength="200" autocomplete="off" placeholder="e.g. dark portfolio site with lots of motion">
+              <button class="btn btn-primary brief-btn" id="copyBrief" type="submit" data-no-roll><span class="sw" id="briefLabel">Copy my brief</span><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            </div>
+            <p class="brief-msg" id="briefMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Cookie's Websites. All rights reserved.</span>
+      <span>Custom websites · Frontend development · Animations</span>
+    </div>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script>
+  (() => {
+    const reduce = false; // animations always on
+    const $ = id => document.getElementById(id);
+
+    // menu + year
+    const menuToggle = $('menuToggle'), navLinks = $('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuToggle.textContent = '☰';
+    }));
+    $('year').textContent = new Date().getFullYear();
+
+    // button text roll
+    document.querySelectorAll('.btn:not([data-no-roll])').forEach(b => {
+      const t = b.textContent.trim();
+      b.innerHTML = `<span class="roll"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
+    });
+
+    // text swap (used by hero word + button label)
+    function swapText(el, text) {
+      if (reduce) { el.textContent = text; return; }
+      el.classList.add('leave');
+      setTimeout(() => {
+        el.textContent = text;
+        el.classList.remove('leave'); el.classList.add('enter');
+        void el.offsetWidth; el.classList.remove('enter');
+      }, 300);
+    }
+
+    // masked word reveal for headings
+    function split(el) {
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      let i = 0;
+      const nodes = [...el.childNodes]; el.textContent = '';
+      const unit = n => {
+        const w = document.createElement('span'), x = document.createElement('span');
+        w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        x.className = 'wi'; x.style.setProperty('--i', i++);
+        x.append(n); w.append(x); return w;
+      };
+      nodes.forEach(n => {
+        if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(s => {
+          if (!s) return;
+          if (/^\s+$/.test(s)) el.append(' '); else el.append(unit(document.createTextNode(s)));
+        });
+        else if (n.nodeName === 'BR') el.append(n);
+        else el.append(unit(n));
+      });
+    }
+    const h1 = document.querySelector('h1');
+    if (!reduce) {
+      document.querySelectorAll('h1, h2').forEach(split);
+      requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('in')));
+      const words = ['turn heads.', 'get noticed.', 'feel alive.', 'stand out.']; let k = 0;
+      setInterval(() => { if (!document.hidden) swapText($('swapWord'), words[k++ % words.length]); }, 2800);
+    }
+
+    // confetti
+    const cv = $('confetti'), cx = cv.getContext('2d'); let P = [], raf = 0;
+    const fit = () => { const d = devicePixelRatio || 1; cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+    fit(); addEventListener('resize', fit);
+    function burst(x, y, n = 90) {
+      if (reduce) return;
+      const C = ['#ffffff', '#d9d9d9', '#f5d28a', '#e0a458', '#c47f3d'];
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+        P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4,
+                 r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: C[i % C.length], l: 1 });
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    function tick() {
+      cx.clearRect(0, 0, innerWidth, innerHeight);
+      P = P.filter(p => p.l > 0 && p.y < innerHeight + 20);
+      P.forEach(p => {
+        p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= .006;
+        cx.save(); cx.globalAlpha = Math.min(1, p.l * 2); cx.translate(p.x, p.y); cx.rotate(p.r);
+        cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+      });
+      raf = P.length ? requestAnimationFrame(tick) : 0;
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('a.btn-primary')) burst(e.clientX, e.clientY, 45);
+    });
+
+    // number count-up + pop
+    function count(el) {
+      if (reduce) return;
+      const to = +el.dataset.count, t0 = performance.now();
+      (function f(now) {
+        const k = Math.min((now - t0) / 1100, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4)));
+        if (k < 1) requestAnimationFrame(f); else el.classList.add('pop');
+      })(t0);
+    }
+    document.querySelectorAll('.price-card').forEach(c => c.addEventListener('mouseenter', () => {
+      const n = c.querySelector('.num'); n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+    }));
+
+    // staggered scroll reveal
+    document.querySelectorAll('.grid-3, .pricing, .process, .examples, .faq')
+      .forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', i)));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.num').forEach(count);
+      io.unobserve(e.target);
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // brief form: success check + error shake
+    const form = $('brief'), idea = $('idea'), btn = $('copyBrief'), lab = $('briefLabel'), msg = $('briefMsg');
+    let timer;
+    function state(s, label, text) {
+      clearTimeout(timer);
+      form.classList.remove('ok', 'err'); void form.offsetWidth;
+      form.classList.add(s); swapText(lab, label); msg.textContent = text;
+      timer = setTimeout(() => { form.classList.remove('ok', 'err'); swapText(lab, 'Copy my brief'); msg.textContent = ''; }, 2800);
+    }
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = idea.value.trim();
+      if (!v) { state('err', 'Add your idea', 'Tell us a little about your website first.'); idea.focus(); return; }
+      const text = `Hi! I'd like a website: ${v}\n\nPreferred colors / examples / pages / effects: `;
+      try { await navigator.clipboard.writeText(text); }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        if (!ok) { state('err', "Couldn't copy", 'Copy failed. Please select the text and copy it manually.'); return; }
+      }
+      const r = btn.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 120);
+      state('ok', 'Copied!', 'Paste it into a support ticket on our Discord.');
+    });
+
+    // scroll bar, hero glow, card spotlight + tilt
+    document.body.insertAdjacentHTML('afterbegin', '<div id="bar"></div>');
+    const bar = $('bar');
+    const prog = () => bar.style.setProperty('--p', scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+    addEventListener('scroll', prog, { passive: true }); prog();
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', e.clientX - r.left + 'px'); hero.style.setProperty('--my', e.clientY - r.top + 'px');
+    });
+    if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
+        c.style.setProperty('--ry', (x / r.width - .5) * 8 + 'deg'); c.style.setProperty('--rx', (.5 - y / r.height) * 8 + 'deg');
+      });
+      c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+  })();
+  </script>
 </body>
 </html>
