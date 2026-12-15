@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Cookie's Websites — modern, custom websites designed around your vision.">
+  <meta name="description" content="Cookie's Websites — custom, responsive websites delivered in 5–24 hours. Packages from €7.50 (70% off until 1 March 2027), ordered through Discord.">
   <title>Cookie's Websites — Websites made to stand out</title>
   <style>
     :root {
@@ -15,7 +15,7 @@
       --text: #f5f5f5;
       --muted: #a4a4a4;
       --line: rgba(255,255,255,.12);
-      --accent: #ffffff;
+      --accent: #f5d28a;
       --accent-text: #090909;
       --shadow: 0 24px 70px rgba(0,0,0,.28);
     }
@@ -248,7 +248,7 @@
     }
 
     /* ===== CHRISTMAS THEME ===== */
-    :root { --xr: #e63946; --xg: #2ecc71; --xy: #f5d28a; }
+    :root { --xr: #e63946; --xg: #d9a441; --xy: #f5d28a; }
     .btn-primary { background: linear-gradient(135deg, #ff4d5a, #c81d2d); border-color: #ff4d5a; color: #fff; }
     .btn-primary:hover { box-shadow: 0 8px 28px rgba(230,57,70,.4); }
     .hero:before { background: radial-gradient(circle, rgba(230,57,70,.16), transparent 68%); }
@@ -262,7 +262,6 @@
     .card:before { background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(245,210,138,.10), transparent 65%); }
     .brand-mark { position: relative; }
     .brand-mark:after { content: "🎄"; position: absolute; top: -11px; right: -11px; font-size: 15px; transform: rotate(14deg); }
-    #xsnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
     .lights { position: absolute; left: 0; right: 0; top: 100%; height: 22px; pointer-events: none; overflow: hidden; }
     .lights:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255,255,255,.25); }
     .lights i { position: absolute; top: 3px; width: 8px; height: 12px; border-radius: 50% 50% 55% 55%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: twinkle 2.2s ease-in-out infinite; animation-delay: var(--t); }
@@ -273,9 +272,173 @@
     @keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
     .xpill { display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px dashed rgba(245,210,138,.5); color: var(--xy); background: rgba(245,210,138,.06); }
     @media (max-width: 650px) { .orn.o3 { display: none; } .lights i:nth-child(even) { display: none; } }
+
+    /* ===== v2: delivery promise, concepts, full pricing, process, order ===== */
+    .promise { display: flex; margin-top: 44px; width: max-content; max-width: 100%; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; }
+    .promise div { padding: 16px 26px; border-right: 1px solid var(--line); }
+    .promise div:last-child { border-right: 0; }
+    .promise b { display: block; font-size: 26px; line-height: 1.1; letter-spacing: -.05em; }
+    .promise span { color: var(--muted); font-size: 12px; }
+    .promise + .hero-note { margin-top: 28px; }
+    .concepts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .concept { display: flex; flex-direction: column; }
+    .concept h3 { margin: 6px 0 8px; }
+    .concept p { flex: 1; margin-bottom: 18px; }
+    .mock { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; margin-bottom: 20px; }
+    .mock-bar { display: flex; align-items: center; gap: 5px; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+    .mock-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+    .mock-bar span { margin-left: 8px; flex: 1; min-width: 0; font-size: 10px; color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 2px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mock-body { height: 176px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mock-body i { flex: 1; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+    .mock-body i:first-child { flex: 2; background: linear-gradient(135deg, rgba(230,57,70,.24), var(--surface-2)); }
+    .mock.premium .mock-body i:nth-child(even) { background: linear-gradient(135deg, rgba(245,210,138,.14), var(--surface-2)); }
+    .concept-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; color: var(--muted); font-size: 13px; }
+    .concept-foot span { max-width: 560px; }
+    .once { color: var(--muted); font-size: 11px; margin: 0 0 10px; }
+    .price-card .price { margin-bottom: 0; }
+    .features b { color: var(--text); font-weight: 700; }
+    .excluded { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; align-items: start; margin-top: 16px; box-shadow: none; }
+    .excluded h3 { margin-top: 0; }
+    .excluded .features { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+    .excluded .features li:before { content: "–"; color: var(--muted); }
+    .how { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; align-items: start; }
+    .how-steps { grid-template-columns: 1fr; }
+    .trust { position: sticky; top: 108px; }
+    .trust h3 { margin-top: 0; }
+    .trust .btn { width: 100%; }
+    .faq { align-items: start; }
+    .order-steps { list-style: none; counter-reset: o; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--muted); font-size: 13px; }
+    .order-steps li { counter-increment: o; display: flex; align-items: center; }
+    .order-steps li:before { content: counter(o); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 9px; border: 1px solid var(--line); border-radius: 50%; font-size: 11px; color: var(--text); }
+    .btn-lg { padding: 17px 28px; font-size: 14px; }
+    @media (max-width: 900px) {
+      .concepts { grid-template-columns: 1fr; }
+      .how, .excluded { grid-template-columns: 1fr; }
+      .trust { position: static; }
+    }
+    @media (max-width: 650px) {
+      .promise { width: 100%; }
+      .promise div { flex: 1 1 33%; padding: 14px; }
+      .promise b { font-size: 19px; }
+      .excluded .features { grid-template-columns: 1fr; }
+    }
+
+/* ===== v3: red + gold, sale, smooth scroll ===== */
+:root { --bg:#0b0506; --surface:#150a0c; --surface-2:#1d0e11; --line:rgba(245,210,138,.16); --muted:#c3a9a0; --text:#fbf1e1;
+  --gold:#f5d28a; --gold-2:#d9a441; --red:#e63946; --red-2:#9d1020; --goldg:linear-gradient(120deg,#fff1c4,#e8b95a 45%,#b9802a); }
+html { scroll-behavior: auto; } section[id], #home { scroll-margin-top: 76px; }
+body { background: radial-gradient(1200px 600px at 85% -10%, rgba(157,16,32,.35), transparent 60%), radial-gradient(900px 500px at -10% 40%, rgba(217,164,65,.08), transparent 60%), var(--bg); background-attachment: fixed; }
+.hero:after, .card:before { display: none; }
+.hero:before { background: radial-gradient(circle, rgba(230,57,70,.28), transparent 68%); width: 680px; height: 680px; }
+.sale { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 16px; font-size:13px; color:#2a0508;
+  background: linear-gradient(90deg,#b3121f,#e63946 30%,#f5d28a 50%,#e63946 70%,#b3121f); background-size:200% 100%; animation: slide 8s linear infinite; }
+.sale b { font-weight:800; } .sale a { text-decoration:underline; font-weight:700; }
+.sale-badge { background:#2a0508; color:var(--gold); border-radius:999px; padding:3px 10px; font-size:11px; font-weight:800; letter-spacing:.08em; }
+@keyframes slide { to { background-position:-200% 0; } }
+.nav { border-bottom-color: rgba(245,210,138,.25); }
+.brand-mark { background: linear-gradient(135deg,#c81d2d,#7d0c18); color: var(--gold); border-color: rgba(245,210,138,.5); }
+.btn-primary { background: linear-gradient(135deg,#ff4d5a,#b3121f); border-color: rgba(245,210,138,.55); color:#fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 22px rgba(179,18,31,.35); }
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 34px rgba(230,57,70,.55), 0 0 0 1px var(--gold); }
+.btn-secondary { border-color: rgba(245,210,138,.35); color: var(--gold); }
+.btn-secondary:hover { background: rgba(245,210,138,.1); }
+.eyebrow { border-color: rgba(245,210,138,.4); color: var(--gold); }
+.dot { background: var(--gold); animation: none; box-shadow: 0 0 10px var(--gold); }
+h1 { background: linear-gradient(180deg,#fff7e0,#f5d28a 70%,#d9a441); -webkit-background-clip:text; background-clip:text; }
+h1 .wi, h1 .w { -webkit-text-fill-color: transparent; }
+.swap-word { -webkit-text-stroke: 1.5px #ff5a66; background: linear-gradient(100deg, transparent 38%, rgba(255,214,140,.95) 50%, transparent 62%) 100% 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+.kicker { color: var(--gold); } h2 { color: var(--text); }
+.hero-note, .popular { background: linear-gradient(100deg,var(--gold-2) 40%,#fff 50%,var(--gold-2) 60%) 100% 0 / 250% 100% no-repeat; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.promise { border-color: rgba(245,210,138,.35); background: linear-gradient(135deg, rgba(157,16,32,.35), var(--surface)); }
+.promise b { background: var(--goldg); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.marquee { border-color: rgba(245,210,138,.3); background: linear-gradient(90deg, rgba(157,16,32,.25), transparent 50%, rgba(157,16,32,.25)); }
+.track span { -webkit-text-stroke: 1px var(--gold-2); } .track span:hover { color: var(--gold); } .track span:after { color: var(--red); }
+.section { border-top-color: rgba(245,210,138,.14); }
+.card { background: linear-gradient(160deg, #1b0d10, var(--surface)); border-color: rgba(245,210,138,.18); }
+.card:hover { border-color: var(--gold); box-shadow: 0 20px 60px rgba(179,18,31,.3); }
+.card-icon { background: linear-gradient(135deg,#7d0c18,#3a0a10); color: var(--gold); }
+.tier { color: var(--gold); }
+.price { background: var(--goldg); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.was { margin-top: 12px; color: var(--muted); font-size: 15px; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.was + .price { margin-top: 0; }
+.price-card:before { content:"-70%"; display:block; position:absolute; top:0; left:20px; transform:translateY(-50%); background:linear-gradient(135deg,#ff4d5a,#b3121f); color:#fff; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px; border:1px solid var(--gold); z-index:2; opacity:1; background-image:linear-gradient(135deg,#ff4d5a,#b3121f); inset:auto; width:auto; }
+.price-card.featured { background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a), rgba(245,210,138,.1) 0 30%, var(--red) 50%, var(--gold) 70%, rgba(245,210,138,.1)) border-box; }
+.features li:before { color: var(--gold); }
+.step-number:before { color: var(--gold); }
+details { border-color: rgba(245,210,138,.2); } details:hover, details[open] { border-color: var(--gold); }
+summary:after { color: var(--gold); }
+.cta { background: linear-gradient(135deg, rgba(157,16,32,.55), var(--surface) 70%); border-color: rgba(245,210,138,.4); }
+.shot { display:block; position:relative; aspect-ratio:16/10; background:var(--surface-2); overflow:hidden; }
+.shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.shot:hover img { transform: scale(1.05); }
+.shot.missing:after { content:"Preview loading…"; position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:12px; }
+.shot.missing img { display:none; }
+.mock { border-color: rgba(245,210,138,.3); }
+#bar { background: linear-gradient(90deg,#b3121f,#f5d28a); }
+.orn:before { background: rgba(245,210,138,.5); }
+.orn.o3 i { --c:#9d1020 !important; }
+footer { border-top-color: rgba(245,210,138,.25); }
+@media (max-width:650px){ .sale { font-size:12px; } }
+
+/* ===== v4: gold-led, red only as a small accent ===== */
+:root { --bg:#0b0907; --surface:#14110d; --surface-2:#1c1812; --line:rgba(245,210,138,.15); --muted:#bfb199; --text:#fbf3e3; }
+body { background: radial-gradient(1100px 560px at 85% -10%, rgba(217,164,65,.14), transparent 60%), radial-gradient(800px 480px at -10% 45%, rgba(217,164,65,.06), transparent 60%), var(--bg); background-attachment: fixed; }
+.hero:before { background: radial-gradient(circle, rgba(245,210,138,.16), transparent 68%); }
+.sale { background: linear-gradient(90deg,#c9923a,#f5d28a 30%,#fff1c4 50%,#f5d28a 70%,#c9923a); background-size:200% 100%; color:#2a1a05; }
+.sale-badge { background:#b3121f; color:#fff; }
+.brand-mark { background: linear-gradient(135deg,#2a2114,#14110d); color: var(--gold); }
+.btn-primary { background: linear-gradient(135deg,#fff1c4,#f5d28a 45%,#c9923a); border-color:#f5d28a; color:#2a1a05; box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 22px rgba(217,164,65,.25); }
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 34px rgba(245,210,138,.4); }
+.swap-word { -webkit-text-stroke: 1.5px var(--gold); }
+.promise { background: linear-gradient(135deg, rgba(245,210,138,.08), var(--surface)); }
+.marquee { background: linear-gradient(90deg, rgba(245,210,138,.06), transparent 50%, rgba(245,210,138,.06)); }
+.track span:after { color: var(--gold-2); }
+.card { background: linear-gradient(160deg, #1a1610, var(--surface)); }
+.card:hover { box-shadow: 0 20px 60px rgba(217,164,65,.18); }
+.card-icon { background: linear-gradient(135deg,#3a2c14,#1c1812); }
+.price-card.featured { background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a), rgba(245,210,138,.1) 0 40%, var(--gold-2) 60%, #fff1c4 78%, rgba(245,210,138,.1)) border-box; }
+.cta { background: linear-gradient(135deg, rgba(245,210,138,.12), var(--surface) 70%); }
+#bar { background: linear-gradient(90deg,#c9923a,#fff1c4); }
+.orn.o3 i { --c:#d9a441 !important; }
+
+/* ===== v5: neutral base, gold and red only as tiny accents ===== */
+:root { --bg:#090909; --surface:#111; --surface-2:#171717; --line:rgba(255,255,255,.12); --muted:#a4a4a4; --text:#f5f5f5; --gold:#f5f5f5; --gold-2:#a4a4a4; }
+body { background: var(--bg); }
+.hero:before { background: radial-gradient(circle, rgba(255,255,255,.08), transparent 68%); }
+.sale { background: var(--surface-2); border-bottom: 1px solid var(--line); color: var(--text); animation: none; }
+.sale-badge { background: #f5d28a; color: #2a1a05; }
+.nav, footer, .section, .mock { border-color: var(--line); }
+.nav { border-bottom-color: var(--line); }
+.brand-mark { background: var(--surface-2); color: var(--text); border-color: var(--line); }
+.btn-primary { background: #f5f5f5; color: #090909; border-color: #f5f5f5; box-shadow: none; }
+.btn-primary:hover { box-shadow: 0 8px 28px rgba(255,255,255,.18); }
+.btn-secondary { border-color: var(--line); color: var(--text); } .btn-secondary:hover { background: var(--surface-2); }
+.eyebrow { border-color: var(--line); color: var(--muted); }
+.dot { background: var(--text); box-shadow: none; }
+h1 { background: none; color: var(--text); }
+h1 .wi, h1 .w { -webkit-text-fill-color: var(--text); }
+h1 .swap-word { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px var(--text); }
+.kicker, .tier { color: var(--muted); }
+.hero-note, .popular { background: linear-gradient(100deg, var(--muted) 40%, #fff 50%, var(--muted) 60%) 100% 0 / 250% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.promise { background: var(--surface); border-color: var(--line); }
+.promise b, .price { background: none; color: var(--text); -webkit-text-fill-color: var(--text); }
+.marquee { background: none; border-color: var(--line); }
+.track span { -webkit-text-stroke: 1px var(--muted); } .track span:hover { color: var(--text); } .track span:after { color: var(--muted); }
+.card { background: var(--surface); border-color: var(--line); }
+.card:hover { border-color: rgba(255,255,255,.35); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+.card-icon { background: var(--surface-2); color: var(--text); }
+.price-card.featured { background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--a), rgba(255,255,255,.08) 0 60%, #f5d28a 85%, rgba(255,255,255,.08)) border-box; }
+.price-card:before { background: #f5d28a; color: #2a1a05; border-color: #f5d28a; }
+.was { text-decoration-color: #e63946; }
+details { border-color: var(--line); } details:hover, details[open] { border-color: rgba(255,255,255,.3); }
+.cta { background: var(--surface); border-color: var(--line); }
+#bar { background: #f5f5f5; }
+.orn:before { background: rgba(255,255,255,.3); }
+.orn.o1 i { --c:#f5d28a !important; } .orn.o2 i { --c:#ececec !important; } .orn.o3 i { --c:#e63946 !important; }
+.no-sale:before { display: none; }
   </style>
 </head>
 <body>
+  <div class="sale" id="sale"><span class="sale-badge">70% OFF</span><span>Starter, Standard and Premium are 70% off until <b>1 March 2027</b></span><a href="#pricing">See sale prices</a></div>
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#home" aria-label="Cookie's Websites home">
@@ -283,12 +446,13 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#services">Services</a>
+        <a href="#concepts">Concepts</a>
         <a href="#pricing">Pricing</a>
         <a href="#process">How it works</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary nav-cta" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order a website ↗</a>
+        <a class="btn btn-primary nav-cta" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order on Discord ↗</a>
         <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
       </div>
     </div>
@@ -297,22 +461,27 @@
   <main>
     <section class="hero" id="home">
       <div class="wrap">
-        <span class="eyebrow"><span class="dot"></span> Holiday season · Independent website design</span>
+        <span class="eyebrow"><span class="dot"></span> Delivered in 5–24 hours · Independent website design</span>
         <h1>Websites made<br>to <span class="swap-word sw" id="swapWord">stand out.</span></h1>
-        <p class="hero-copy">Custom website design with a clean look, thoughtful details, and smooth interactions. Tell us your idea — we'll help bring it to life.</p>
+        <p class="hero-copy">Custom websites with a clean look, thoughtful details, and smooth interactions, delivered in 5–24 hours. Pick a package, send us your idea on Discord, and we'll build it.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Start your project ↗</a>
-          <a class="btn btn-secondary" href="#pricing">Explore pricing ↓</a>
-          <span class="xpill" id="xpill"></span>
+          <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order on Discord ↗</a>
+          <a class="btn btn-secondary" href="#pricing">See what's included ↓</a>
+          
+        </div>
+        <div class="promise" aria-label="Our delivery promise">
+          <div><b>5–24 hours</b><span>delivery time</span></div>
+          <div><b>4 free</b><span>revisions after delivery</span></div>
+          <div><b>From €7.50</b><span>70% off, one-time</span></div>
         </div>
         <p class="hero-note">CUSTOM DESIGN &nbsp;·&nbsp; FRONTEND DEVELOPMENT &nbsp;·&nbsp; WEBSITE ANIMATIONS</p>
       </div>
       <div class="orn o1" style="right:9%;--l:70px;--s:38px;--c:#e63946;--t:0s" aria-hidden="true"><i></i></div>
       <div class="orn o2" style="right:17%;--l:130px;--s:30px;--c:#f5d28a;--t:-1.3s" aria-hidden="true"><i></i></div>
-      <div class="orn o3" style="right:27%;--l:50px;--s:26px;--c:#2ecc71;--t:-2.1s" aria-hidden="true"><i></i></div>
+      <div class="orn o3" style="right:27%;--l:50px;--s:26px;--c:#d9a441;--t:-2.1s" aria-hidden="true"><i></i></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="track"><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span></div></div>
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>5–24 hour delivery</span><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>5–24 hour delivery</span></div></div>
 
     <section class="section" id="services">
       <div class="wrap">
@@ -328,72 +497,125 @@
       </div>
     </section>
 
+    <section class="section" id="concepts">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Concept projects</div><h2>See each level<br>in action.</h2></div>
+          <p class="section-intro">Three live concept sites we designed ourselves, one for each package level. Open them on your phone and your computer to see the layout, motion, and detail you would get.</p>
+        </div>
+        <div class="concepts">
+          <article class="card concept reveal">
+            <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>hiscookie.github.io/example-2</span></div><a class="shot" href="https://hiscookie.github.io/example-2/" target="_blank" rel="noopener" aria-label="Open Starter concept"><img src="concept1.png" alt="Starter concept website preview" loading="lazy" onerror="this.closest('.shot').classList.add('missing')"></a></div>
+            <div class="tier">Starter · €7.50</div>
+            <h3>Starter concept</h3>
+            <p>Shows the Starter package: up to 2 sections, a clean and modern UI, basic animations, and social media links.</p>
+            <a class="btn btn-secondary" href="https://hiscookie.github.io/example-2/" target="_blank" rel="noopener">Open Starter concept ↗</a>
+          </article>
+          <article class="card concept reveal">
+            <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>hiscookie.github.io</span></div><a class="shot" href="https://hiscookie.github.io/" target="_blank" rel="noopener" aria-label="Open Standard concept"><img src="concept2.png" alt="Standard concept website preview" loading="lazy" onerror="this.closest('.shot').classList.add('missing')"></a></div>
+            <div class="tier">Standard · €13.50</div>
+            <h3>Standard concept</h3>
+            <p>Shows the Standard package: up to 4 sections, a premium-looking UI, advanced animations, and extra visual detail.</p>
+            <a class="btn btn-secondary" href="https://hiscookie.github.io/" target="_blank" rel="noopener">Open Standard concept ↗</a>
+          </article>
+          <article class="card concept reveal">
+            <div class="mock"><div class="mock-bar"><i></i><i></i><i></i><span>cookiestore.online</span></div><a class="shot" href="https://cookiestore.online/" target="_blank" rel="noopener" aria-label="Open Premium concept"><img src="concept3.png" alt="Premium concept website preview" loading="lazy" onerror="this.closest('.shot').classList.add('missing')"></a></div>
+            <div class="tier">Premium · €22.50</div>
+            <h3>Premium concept</h3>
+            <p>Shows the Premium package: up to 6 sections, a high-end UI, premium transitions, advanced effects, and interactive elements.</p>
+            <a class="btn btn-primary" href="https://cookiestore.online/" target="_blank" rel="noopener">Open Premium concept ↗</a>
+          </article>
+        </div>
+        <div class="concept-foot reveal">
+          <span>Want more styles, effects, and animations? Browse the examples channel in our Discord, or send us a reference of your own.</span>
+          <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Browse examples on Discord ↗</a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="pricing">
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="kicker">Straightforward pricing</div><h2>Choose your level.</h2></div>
-          <p class="section-intro">Package prices are shown in euros. Choose the level that best matches the website you have in mind.</p>
+          <p class="section-intro">Every package is a one-time payment. Here is exactly what you get at each level, and what is never included.</p>
         </div>
         <div class="pricing">
           <article class="card price-card reveal">
-            <div class="tier">01 / Starter</div><div class="price">€<span class="num" data-count="25">25</span></div>
+            <div class="tier">01 / Starter</div><div class="was">€25</div><div class="price">€<span class="num">7.50</span></div>
+            <p class="once">One-time payment</p>
             <p class="price-desc">A clean, regular website with a few visual effects.</p>
-            <ul class="features"><li>Simple custom design</li><li>Essential sections</li><li>Light animations</li><li>Responsive layout</li></ul>
-            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Starter ↗</a>
+            <ul class="features"><li><b>Up to 2 website sections</b></li><li>1 custom website</li><li>Responsive design (mobile &amp; desktop)</li><li>Clean &amp; modern UI</li><li>Basic animations &amp; effects</li><li>Social media links</li><li>Basic performance optimization</li><li>4 revisions included</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order Starter on Discord ↗</a>
           </article>
           <article class="card price-card reveal">
-            <div class="tier">02 / Standard</div><div class="price">€<span class="num" data-count="45">45</span></div>
+            <div class="tier">02 / Standard</div><div class="was">€45</div><div class="price">€<span class="num">13.50</span></div>
+            <p class="once">One-time payment</p>
             <p class="price-desc">A medium-sized website with more detail and interaction.</p>
-            <ul class="features"><li>More custom sections</li><li>Enhanced visual design</li><li>More animations and effects</li><li>Responsive layout</li></ul>
-            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Standard ↗</a>
+            <ul class="features"><li><b>Up to 4 website sections</b></li><li>1 custom website</li><li>Fully responsive design (mobile &amp; desktop)</li><li>Modern &amp; premium UI design</li><li>Advanced animations &amp; effects</li><li>Social media integration</li><li>Performance optimization</li><li>Enhanced visual details</li><li>4 revisions included</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order Standard on Discord ↗</a>
           </article>
           <article class="card price-card featured reveal">
             <span class="popular">Most detailed</span>
-            <div class="tier">03 / Premium</div><div class="price">€<span class="num" data-count="75">75</span></div>
+            <div class="tier">03 / Premium</div><div class="was">€75</div><div class="price">€<span class="num">22.50</span></div>
+            <p class="once">One-time payment</p>
             <p class="price-desc">A highly polished website with richer visuals and motion.</p>
-            <ul class="features"><li>More elaborate design</li><li>Custom visual details</li><li>Advanced frontend effects</li><li>Responsive layout</li></ul>
-            <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Choose Premium ↗</a>
+            <ul class="features"><li><b>Up to 6 website sections</b></li><li>1 custom premium website</li><li>Fully responsive design (mobile &amp; desktop)</li><li>Exclusive &amp; high-end UI design</li><li>Premium animations &amp; transitions</li><li>Advanced visual effects</li><li>Social media integration</li><li>Advanced performance optimization</li><li>Detailed custom styling</li><li>Interactive website elements</li><li>4 revisions included</li></ul>
+            <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order Premium on Discord ↗</a>
           </article>
-          <article class="card price-card reveal">
-            <div class="tier">04 / Custom</div><div class="price">€<span class="num" data-count="100">100</span><small>+</small></div>
-            <p class="price-desc">For especially complex or demanding website requests.</p>
-            <ul class="features"><li>Complex design requirements</li><li>More involved frontend work</li><li>Custom effects and details</li><li>Quote confirmed before work</li></ul>
-            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Discuss your project ↗</a>
+          <article class="card price-card no-sale reveal">
+            <div class="tier">04 / Custom</div><div class="was" style="visibility:hidden" aria-hidden="true">€100</div><div class="price">€<span class="num">100</span><small>+</small></div>
+            <p class="once">One-time payment</p>
+            <p class="price-desc">Built around your vision. For especially complex or demanding requests.</p>
+            <ul class="features"><li><b>Custom number of sections</b></li><li>1 fully custom website</li><li>Fully responsive design (mobile &amp; desktop)</li><li>Completely unique UI design</li><li>Advanced animations &amp; transitions</li><li>Custom visual effects</li><li>Social media integration</li><li>Advanced performance optimization</li><li>Custom interactive elements</li><li>Tailored functionality</li><li>Personalized design &amp; styling</li><li>4 revisions included</li></ul>
+            <a class="btn btn-secondary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Get a Custom quote ↗</a>
           </article>
         </div>
-        <p class="note">Prices are for the listed design levels. Complex custom requests are assessed before work begins. Backend functionality, domains, hosting, and ongoing updates are not included unless separately agreed.</p>
+        <p class="note">The 70% sale applies to Starter, Standard and Premium for orders until 1 March 2027; Custom is not included. Prices are in euros. The Custom price starts at €100 and is quoted in your ticket before any work begins. Revisions are free for 3 days after delivery (see the FAQ).</p>
+        <div class="card excluded reveal">
+          <div>
+            <h3>Not included in any package</h3>
+            <p>Need one of these? Open a ticket before ordering. We'll tell you whether it's possible and give you a separate price.</p>
+          </div>
+          <ul class="features">
+            <li>User accounts, login &amp; authentication</li>
+            <li>Databases &amp; data storage</li>
+            <li>Admin dashboards</li>
+            <li>Payments &amp; checkout</li>
+            <li>Server-side apps, APIs &amp; integrations</li>
+            <li>Real-time messaging</li>
+            <li>Domains &amp; hosting</li>
+            <li>Ongoing updates &amp; maintenance</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="section" id="process">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">The process</div><h2>From idea to website.</h2></div>
-          <p class="section-intro">A clear process helps us understand what you want before we start designing.</p>
+          <div><div class="kicker">Our process</div><h2>How we work,<br>start to finish.</h2></div>
+          <p class="section-intro">You always know what happens next, what it costs, and what you will receive. Here are the five steps, and what we commit to along the way.</p>
         </div>
-        <div class="process">
-          <article class="card step reveal"><div class="step-number">Tell us your idea</div><h3>Share your vision</h3><p>Send your preferred colors, examples, pages, effects, and any details that matter to you.</p></article>
-          <article class="card step reveal"><div class="step-number">Choose your package</div><h3>Confirm the scope</h3><p>We'll discuss the design level, requirements, and any extra costs before work begins.</p></article>
-          <article class="card step reveal"><div class="step-number">Receive your website</div><h3>Review the result</h3><p>Your website is delivered as agreed. Four free design changes are available within three days after delivery.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="examples">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="kicker">Find your direction</div><h2>Your style, your website.</h2></div>
-          <p class="section-intro">Have a reference in mind? Send it over. If you're not sure yet, browse the examples in our Discord server.</p>
-        </div>
-        <div class="examples">
-          <div class="example-panel reveal">
-            <div class="kicker">01 / Bring a reference</div>
-            <div><h3>Show us what inspires you.</h3><p>Share a screenshot, image, link, color palette, or even a rough sketch. It helps us understand your vision.</p></div>
+        <div class="how">
+          <div class="process how-steps">
+            <article class="card step reveal"><div class="step-number">Open a ticket</div><h3>Send us your brief</h3><p>Join our Discord and open a support ticket. Tell us your colors, references, animations, layout, pages, and features. The more detail you give, the closer the result.</p></article>
+            <article class="card step reveal"><div class="step-number">Confirm the scope</div><h3>Agree on package and price</h3><p>We confirm the package, the pages, and any extra costs before work starts. Nothing is charged beyond what you approve.</p></article>
+            <article class="card step reveal"><div class="step-number">We build it</div><h3>Design and development</h3><p>We design and build your website, then deliver it within 5–24 hours, depending on complexity and our current workload.</p></article>
+            <article class="card step reveal"><div class="step-number">Delivery</div><h3>Receive your website</h3><p>You get your website as source code or through a GitHub repository / GitHub Pages. Review it before publishing it publicly.</p></article>
+            <article class="card step reveal"><div class="step-number">Revisions</div><h3>Request your 4 free changes</h3><p>Send your changes in your ticket within 3 days of delivery. Bigger changes are quoted first, and you approve them before work begins.</p></article>
           </div>
-          <div class="example-panel reveal">
-            <div class="kicker">02 / Explore ideas</div>
-            <div><h3>Not sure what you want?</h3><p>Visit the examples channel in our Discord for website styles, effects, and animation inspiration.</p><a class="btn btn-secondary" style="width:max-content;margin-top:12px;position:relative;z-index:1" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Browse Discord ↗</a></div>
-          </div>
+          <aside class="card trust reveal">
+            <h3>What you can count on</h3>
+            <ul class="features">
+              <li>Scope and price confirmed before work starts</li>
+              <li>Extra costs quoted first, and only with your approval</li>
+              <li>4 free revisions after delivery</li>
+              <li>Your files, delivered as source code or a GitHub repo. You can modify them after full payment</li>
+              <li>One place for everything: all requests and support go through tickets</li>
+              <li>Honest limits: we don't promise traffic, rankings, or sales</li>
+            </ul>
+            <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Start your ticket ↗</a>
+          </aside>
         </div>
       </div>
     </section>
@@ -401,26 +623,35 @@
     <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">Good to know</div><h2>Frequently asked.</h2></div>
+          <div><div class="kicker">Good to know</div><h2>Payment, delivery<br>and revisions.</h2></div>
+          <p class="section-intro">The most common questions, answered before you order.</p>
         </div>
         <div class="faq">
-          <details class="reveal"><summary>Do you provide custom domains?</summary><p>No. Custom domains are not provided. Customers are responsible for purchasing and renewing their own domains. If you need help changing a domain on a GitHub website, open a support ticket.</p></details>
-          <details class="reveal"><summary>Are backend features included?</summary><p>Our current services focus on frontend design and development. Backend systems such as accounts, databases, admin panels, and payment processing are not included unless separately agreed.</p></details>
-          <details class="reveal"><summary>Do I get free design changes?</summary><p>Yes. You receive four free design changes after delivery. They must be requested within three days of delivery. Further changes may cost extra.</p></details>
-          <details class="reveal"><summary>Are updates included?</summary><p>Ongoing updates and maintenance are not automatically included. Their price depends on the requested work, and any extra cost is confirmed before work starts.</p></details>
-          <details class="reveal"><summary>How do I order?</summary><p>Join our Discord server and open a support ticket. Include your preferred colors, examples, pages, and the effects or animations you want.</p></details>
-          <details class="reveal"><summary>Can I get a refund after delivery?</summary><p>Refunds are generally not available after the finished digital product has been delivered, subject to mandatory consumer rights and applicable law. Contact support if there is a problem with your product.</p></details>
+          <details class="reveal"><summary>How does payment work?</summary><p>Every package is a one-time payment, with no subscription: Starter €7.50, Standard €13.50, Premium €22.50, and Custom from €100. Starter, Standard and Premium are 70% off until 1 March 2027 (regular prices €25, €45 and €75); Custom is not part of the sale. We confirm the price and scope with you in your ticket before work begins. If you ask for anything extra, we tell you the cost first and wait for your approval. Once full payment is received, you can use your delivered website for its intended purposes.</p></details>
+          <details class="reveal"><summary>How long does delivery take, and what do I receive?</summary><p>Websites are delivered within 5–24 hours, depending on complexity and our current workload. Custom projects get a timeline in your ticket before work starts. You receive your website as source code or through a GitHub repository / GitHub Pages.</p></details>
+          <details class="reveal"><summary>How do revisions work?</summary><p>Every package includes 4 free design changes. Send them in your ticket within 3 days of delivery. Unused changes expire after that. Changes after the 3 days are charged separately, and we give you a price before we start.</p></details>
+          <details class="reveal"><summary>What doesn't count as a free revision?</summary><p>Completely new designs, major redesigns, new pages, and additional features. These are quoted separately, and nothing is charged until you approve the price.</p></details>
+          <details class="reveal"><summary>Can I get a refund after delivery?</summary><p>Refunds are generally not available once the finished website has been delivered as source code or through GitHub, so please check your requirements before ordering. If something is wrong, open a support ticket and we'll look into it. This does not override your mandatory consumer rights under applicable law.</p></details>
+          <details class="reveal"><summary>Can I cancel an order?</summary><p>Contact us as soon as possible. Cancellation terms depend on how far the project has progressed and on applicable consumer law.</p></details>
+          <details class="reveal"><summary>Do you provide custom domains and hosting?</summary><p>No. You buy and renew your own domain and manage your own hosting unless we agree otherwise. If you want to connect a custom domain to a GitHub website, open a support ticket and we'll help.</p></details>
+          <details class="reveal"><summary>Are backend features included?</summary><p>No. We focus on frontend design and development. Accounts and login, databases, admin panels, payments and checkout, APIs, and real-time messaging are not included. If you need one, open a ticket before ordering and we'll tell you if it's possible and what it costs.</p></details>
+          <details class="reveal"><summary>Are updates included?</summary><p>Updates and maintenance are not automatically included after delivery. New sections, features, and modifications may cost extra. We give you an estimate before starting any paid update.</p></details>
+          <details class="reveal"><summary>How do I order?</summary><p>Join our Discord server and open a support ticket. Include your preferred colors, references, pages, and the effects or animations you want. Not sure yet? Look through the examples channel for ideas.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="order">
       <div class="wrap">
         <div class="cta reveal">
-          <div><div class="kicker">Have a project in mind?</div><h2>Let's make something<br>worth looking at.</h2></div>
-          <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Join our Discord ↗</a>
+          <div>
+            <div class="kicker">Order on Discord</div>
+            <h2>Ready? Open a ticket<br>and send your idea.</h2>
+            <ol class="order-steps"><li>Join our Discord</li><li>Open a support ticket</li><li>Paste your brief and pick a package</li></ol>
+          </div>
+          <a class="btn btn-primary btn-lg" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Join Discord and order ↗</a>
           <form class="brief" id="brief" novalidate>
-            <label class="brief-label" for="idea">Quick start: describe your idea and copy a ready-to-paste message for your support ticket.</label>
+            <label class="brief-label" for="idea">Quick start: describe your idea and copy a ready-to-paste message for your ticket.</label>
             <div class="brief-row">
               <input id="idea" type="text" maxlength="200" autocomplete="off" placeholder="e.g. dark portfolio site with lots of motion">
               <button class="btn btn-primary brief-btn" id="copyBrief" type="submit" data-no-roll><span class="sw" id="briefLabel">Copy my brief</span><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
@@ -440,7 +671,6 @@
   </footer>
 
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <canvas id="xsnow" aria-hidden="true"></canvas>
   <script>
   (() => {
     const reduce = false; // animations always on
@@ -508,7 +738,7 @@
     fit(); addEventListener('resize', fit);
     function burst(x, y, n = 90) {
       if (reduce) return;
-      const C = ['#ffffff', '#e63946', '#2ecc71', '#f5d28a', '#c81d2d'];
+      const C = ['#ffffff', '#f5d28a', '#ffffff', '#a4a4a4', '#f5d28a'];
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
         P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4,
@@ -545,12 +775,12 @@
     }));
 
     // staggered scroll reveal
-    document.querySelectorAll('.grid-3, .pricing, .process, .examples, .faq')
+    document.querySelectorAll('.grid-3, .pricing, .process, .examples, .faq, .concepts')
       .forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', i)));
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('visible');
-      e.target.querySelectorAll('.num').forEach(count);
+      
       io.unobserve(e.target);
     }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
@@ -588,14 +818,9 @@
     const prog = () => bar.style.setProperty('--p', scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
     addEventListener('scroll', prog, { passive: true }); prog();
     const hero = document.querySelector('.hero');
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', e.clientX - r.left + 'px'); hero.style.setProperty('--my', e.clientY - r.top + 'px');
-    });
     if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.card').forEach(c => {
       c.addEventListener('pointermove', e => {
         const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
         c.style.setProperty('--ry', (x / r.width - .5) * 8 + 'deg'); c.style.setProperty('--rx', (.5 - y / r.height) * 8 + 'deg');
       });
       c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
@@ -603,64 +828,39 @@
   })();
   </script>
 
+
   <script>
-  // Christmas extras: isolated so a failure here can never break the page above
-  try {
-    (() => {
-      // snow
-      const cv = document.getElementById('xsnow'), cx = cv.getContext('2d');
-      let W = 0, H = 0, wind = 0, target = 0;
-      const fit = () => { const d = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
-      fit(); addEventListener('resize', fit);
-      addEventListener('pointermove', e => { target = (e.clientX / W - .5) * 2.2; }, { passive: true });
-      const flakes = [];
-      for (let i = 0; i < (innerWidth < 650 ? 60 : 130); i++) {
-        flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.6, v: .5 + Math.random() * 1.3, ph: Math.random() * 6.28, sw: .3 + Math.random() * .8 });
-      }
-      const snow = () => {
-        cx.clearRect(0, 0, W, H);
-        wind += (target - wind) * .03;
-        for (const f of flakes) {
-          f.ph += .012;
-          f.y += f.v * (f.r > 2 ? 1.2 : .8);
-          f.x += Math.sin(f.ph) * f.sw + wind * f.r * .6;
-          if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
-          if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
-          cx.globalAlpha = .35 + f.r / 5;
-          cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fillStyle = '#fff'; cx.fill();
-        }
-        requestAnimationFrame(snow);
-      };
-      snow();
-
-      // string lights under the nav
+  // smooth anchor scrolling with easing + nav offset; sale banner expiry
+  (() => {
+    let raf = 0;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+    function go(y, dur) {
+      stop();
+      const y0 = scrollY, d = y - y0, t0 = performance.now();
+      if (!d) return;
+      (function f(now) {
+        const k = Math.min((now - t0) / dur, 1);
+        scrollTo(0, y0 + d * ease(k));
+        if (k < 1) raf = requestAnimationFrame(f); else raf = 0;
+      })(t0);
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const el = id ? document.getElementById(id) : null;
+      if (!el && id) return;
+      e.preventDefault();
       const nav = document.querySelector('.nav');
-      if (nav) {
-        const lights = document.createElement('div');
-        lights.className = 'lights'; lights.setAttribute('aria-hidden', 'true'); nav.appendChild(lights);
-        const cols = ['#e63946', '#2ecc71', '#f5d28a', '#4cc9f0'];
-        const bulbs = () => {
-          lights.innerHTML = '';
-          const n = Math.ceil(innerWidth / 44);
-          for (let i = 0; i < n; i++) {
-            const b = document.createElement('i');
-            b.style.cssText = 'left:' + (i * 44 + 14) + 'px;--c:' + cols[i % 4] + ';--t:' + ((i % 5) * -0.45) + 's';
-            lights.appendChild(b);
-          }
-        };
-        bulbs(); addEventListener('resize', bulbs);
-      }
-
-      // countdown
-      const pill = document.getElementById('xpill');
-      if (pill) {
-        const now = new Date(), xmas = new Date(now.getFullYear(), 11, 25);
-        const days = Math.round((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-        if (days < 0) pill.remove();
-        else pill.textContent = days === 0 ? '🎄 Merry Christmas!' : '🎁 ' + days + ' day' + (days === 1 ? '' : 's') + ' until Christmas';
-      }
-    })();
-  } catch (err) { console.warn('Christmas extras failed:', err); }
+      const y = el && id !== 'home' ? el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) + 1 : 0;
+      go(Math.max(0, y), Math.min(1500, Math.max(800, Math.abs(y - scrollY) * .45)));
+      history.replaceState(null, '', id ? '#' + id : location.pathname);
+    });
+    const sale = document.getElementById('sale');
+    if (sale && new Date() >= new Date(2027, 2, 2)) sale.remove();
+  })();
   </script>
 </body>
 </html>
