@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Cookie's Websites — custom, responsive websites delivered in 5–24 hours. Packages from €7.50 (70% off until 1 March 2027), ordered through Discord.">
   <title>Cookie's Websites — Websites made to stand out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -436,13 +437,311 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
 .orn.o1 i { --c:#f5d28a !important; } .orn.o2 i { --c:#ececec !important; } .orn.o3 i { --c:#e63946 !important; }
 .no-sale:before { display: none; }
   </style>
+  <style id="order-modal-css">
+    /* ===== "Start your project" order modal (self-contained, scoped with .po-) ===== */
+    html.po-lock, html.po-lock body { overflow: hidden; }
+    .po-overlay {
+      position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+      background: rgba(8, 6, 4, .66);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden;
+      transition: opacity .28s ease, visibility 0s linear .28s;
+    }
+    .po-overlay.is-open { opacity: 1; visibility: visible; transition: opacity .28s ease, visibility 0s; }
+    .po-modal {
+      --pu: #f5d28a; --pu-2: #f5d28a; --pu-soft: rgba(245,210,138,.14); --pu-line: rgba(245,210,138,.45);
+      position: relative; width: min(520px, 100%); max-height: 92vh; max-height: min(92dvh, 880px);
+      overflow-y: auto; overscroll-behavior: contain; outline: none;
+      background: var(--surface);
+      border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.6);
+      opacity: 0; transform: translateY(18px) scale(.96);
+      transition: transform .34s cubic-bezier(.2,.8,.2,1), opacity .26s ease;
+      scrollbar-width: thin; scrollbar-color: rgba(245,210,138,.35) transparent;
+    }
+    .po-overlay.is-open .po-modal { opacity: 1; transform: none; }
+    .po-close {
+      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); color: var(--muted);
+      cursor: pointer; padding: 0; transition: color .2s, border-color .2s, background .2s, transform .25s;
+    }
+    .po-close:hover { color: var(--text); border-color: var(--pu-line); background: var(--pu-soft); transform: rotate(90deg); }
+    .po-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    .po-head { padding-right: 44px; margin-bottom: 22px; }
+    .po-title { margin: 0; font-size: clamp(26px, 5vw, 32px); font-weight: 760; line-height: 1.08; letter-spacing: -.055em; color: var(--text); }
+    .po-title span { color: var(--pu-2); }
+    .po-sub { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .po-step { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+    .po-label {
+      display: block; padding: 0; margin: 0 0 10px; font-size: 10.5px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .po-label b { color: var(--pu-2); font-weight: 700; }
+    .po-label em { font-style: normal; color: var(--muted); opacity: .75; text-transform: none; letter-spacing: 0; }
+    .po-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .po-pkgs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .po-opt { position: relative; display: block; min-width: 0; }
+    .po-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+    .po-opt > span {
+      display: flex; align-items: center; justify-content: center; height: 100%; text-align: center;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+      border-radius: 14px; padding: 11px 8px; font-size: 13px; font-weight: 650;
+      transition: border-color .2s, background .2s, box-shadow .2s, transform .2s;
+    }
+    .po-opt:hover > span { border-color: rgba(245,210,138,.35); }
+    .po-opt input:checked + span { border-color: var(--pu); background: var(--pu-soft); box-shadow: 0 0 0 1px var(--pu), 0 8px 26px -10px rgba(245,210,138,.7); }
+    .po-opt input:focus-visible + span { outline: 2px solid var(--pu-2); outline-offset: 2px; }
+    .po-pkgs .po-opt > span { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; padding: 12px 14px; }
+    .po-pkg-name { font-size: 13px; font-weight: 700; }
+    .po-pkg-price { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .po-pkg-price b { color: var(--text); font-weight: 760; font-size: 15px; letter-spacing: -.02em; }
+    .po-pkg-price s { margin-left: 6px; text-decoration-color: #e63946; text-decoration-thickness: 1.5px; opacity: .8; }
+    .po-fields { display: grid; gap: 10px; }
+    .po-field input, .po-field textarea {
+      width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 14px; outline: none; resize: vertical;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .po-field textarea { min-height: 84px; max-height: 200px; line-height: 1.5; }
+    .po-field input::placeholder, .po-field textarea::placeholder { color: #6e6e6e; }
+    .po-field input:focus, .po-field textarea:focus { border-color: var(--pu); box-shadow: 0 0 0 3px rgba(245,210,138,.2); }
+    .po-field.has-error input, .po-field.has-error textarea, .po-step.has-error .po-opt > span { border-color: #ff6b6b; }
+    .po-field.has-error, .po-step.has-error .po-chips { animation: po-shake .45s; }
+    .po-error { display: none; margin: 6px 2px 0; font-size: 12px; color: #ff8a8a; }
+    .po-field.has-error .po-error, .po-step.has-error .po-error { display: block; }
+    @keyframes po-shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+    .po-summary { border: 1px solid var(--pu-line); background: var(--pu-soft); border-radius: 16px; padding: 14px 16px; margin: 4px 0 16px; }
+    .po-summary .po-label { margin-bottom: 8px; color: var(--pu-2); }
+    .po-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 6px 0; font-size: 13px; }
+    .po-row + .po-row { border-top: 1px solid rgba(255,255,255,.07); }
+    .po-row span:first-child { color: var(--muted); }
+    .po-row span:last-child { text-align: right; font-weight: 600; }
+    .po-row.total { padding-top: 10px; }
+    .po-row.total span:last-child { font-size: 22px; font-weight: 780; letter-spacing: -.04em; color: var(--text); }
+    .po-row.total s { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 8px; text-decoration-color: #e63946; letter-spacing: 0; }
+    .btn.po-cta {
+      width: 100%; padding: 15px 20px; font-size: 14px; color: #2a1a05; border-color: #f5d28a;
+      background: #f5d28a; box-shadow: none;
+    }
+    .btn.po-cta:hover { background: #ffe2a3; border-color: #ffe2a3; }
+    .btn.po-cta:focus-visible, .po-close:focus-visible { outline: 2px solid var(--pu-2); outline-offset: 3px; }
+    .po-hint { margin: 12px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
+    .po-hint a { color: var(--pu-2); text-decoration: underline; text-underline-offset: 2px; }
+    .po-fallback { display: none; margin-top: 12px; }
+    .po-fallback.show { display: block; }
+    .po-fallback textarea { width: 100%; min-height: 130px; background: var(--bg); color: var(--text); border: 1px solid var(--pu-line); border-radius: 12px; padding: 10px 12px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .po-toast {
+      position: fixed; left: 50%; bottom: 26px; z-index: 1100; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--pu-line, rgba(245,210,138,.45));
+      box-shadow: 0 16px 50px rgba(0,0,0,.55);
+      opacity: 0; transform: translate(-50%, 18px); pointer-events: none; visibility: hidden;
+      transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s;
+    }
+    .po-toast.show { opacity: 1; transform: translate(-50%, 0); visibility: visible; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+    .po-toast i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #f5d28a; color: #2a1a05; }
+    .po-toast i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .po-toast.error i { background: #ff6b6b; color: #2b0707; }
+    @media (max-width: 520px) {
+      .po-overlay { padding: 10px; }
+      .po-modal { padding: 22px 18px 20px; border-radius: 22px; max-height: 94vh; max-height: 94dvh; }
+      .po-chips { grid-template-columns: repeat(2, 1fr); }
+      .po-close { top: 14px; right: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .po-overlay, .po-modal, .po-toast, .po-close { transition-duration: .01ms !important; }
+      .po-modal { transform: none; }
+      .po-field.has-error, .po-step.has-error .po-chips { animation: none; }
+    }
+  </style>
+  <style id="mobile-outline-fix">
+    /* Outlined (see-through) text: loosen the very tight letter-spacing on phones so the outlines don't overlap */
+    @media (max-width: 650px) {
+      h1 .swap-word { letter-spacing: -.01em; -webkit-text-stroke: .8px var(--text); padding-right: .04em; }
+      .track span { letter-spacing: .015em; -webkit-text-stroke: .6px var(--muted); }
+    }
+  </style>
+  <style id="hero-center">
+    /* Hero: centered and larger */
+    .hero { text-align: center; padding: 170px 0 100px; }
+    .hero h1 { font-size: clamp(40px, 13vw, 160px); line-height: .98; max-width: none; margin: 0 auto 28px; }
+    .hero-copy { max-width: 680px; margin-left: auto; margin-right: auto; font-size: clamp(15px, 2.1vw, 20px); text-wrap: balance; }
+    .hero-actions { justify-content: center; margin-top: 34px; }
+    .hero .promise { margin-left: auto; margin-right: auto; margin-top: 52px; }
+    .hero .promise div { text-align: center; }
+    .hero-note { text-align: center; }
+    @media (max-width: 650px) {
+      .hero { padding: 150px 0 70px; }
+      .hero h1 { margin-bottom: 22px; }
+      .hero .promise { margin-top: 40px; }
+    }
+  </style>
+  <style id="page-gradient">
+    @keyframes po-fade { from { opacity: 0; } }
+  </style>
+  <style id="spacing-cta">
+    /* ===== Bigger gaps ===== */
+    .section { padding: 124px 0; }
+    .section-head { gap: 40px; margin-bottom: 58px; }
+    .grid-3, .process, .concepts, .examples, .how { gap: 26px; }
+    .pricing { gap: 24px; }
+    .faq { gap: 18px; }
+    .excluded { margin-top: 30px; gap: 36px; }
+    .concept-foot { margin-top: 36px; }
+    .note { margin-top: 30px; }
+    .hero h1 { margin-bottom: 34px; }
+    .hero-actions { gap: 16px; margin-top: 44px; }
+    .hero .promise { margin-top: 68px; }
+    .hero-note { margin-top: 40px; }
+    .po-modal { padding: 32px; }
+    .po-head { margin-bottom: 28px; }
+    .po-step { margin-bottom: 26px; }
+    .po-chips, .po-pkgs { gap: 10px; }
+    .po-fields { gap: 12px; }
+    .po-summary { margin: 6px 0 22px; padding: 16px 18px; }
+    .po-hint { margin-top: 16px; }
+
+    /* ===== Bigger CTAs ===== */
+    .nav-cta { padding: 15px 26px; font-size: 14px; }
+    .hero-actions .btn { padding: 21px 40px; font-size: 17px; }
+    .price-card .btn, .trust .btn { padding: 19px 24px; font-size: 15px; }
+    .btn.po-cta { padding: 21px 24px; font-size: 17px; }
+
+    @media (max-width: 650px) {
+      .section { padding: 86px 0; }
+      .section-head { margin-bottom: 38px; }
+      .grid-3, .process, .concepts, .examples, .how, .pricing { gap: 20px; }
+      .faq { gap: 14px; }
+      .hero-actions { flex-direction: column; align-items: stretch; max-width: 420px; margin-left: auto; margin-right: auto; margin-top: 36px; }
+      .hero-actions .btn { width: 100%; padding: 20px 24px; font-size: 16px; }
+      .hero .promise { margin-top: 52px; }
+      .po-modal { padding: 24px 18px 22px; }
+      .po-step { margin-bottom: 22px; }
+    }
+  </style>
+  <noscript><style>.hero.stage .hero-copy, .hero.stage .hero-actions, .hero.stage .promise, .hero.stage .hero-note { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <style id="intro-stagger">
+    /* ===== Staggered intro: nav first, a pause, then the headline, then the rest ===== */
+    .sale, .nav { animation: po-fade .9s ease both; }
+    /* headline: slow, heavy word-by-word reveal */
+    .hero h1 .wi {
+      opacity: 0; filter: blur(14px); transform: translateY(115%) rotate(4deg) scale(.96);
+      transition: transform 1.5s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 170ms),
+                  opacity 1.1s ease calc(var(--i,0) * 170ms),
+                  filter 1.3s ease calc(var(--i,0) * 170ms);
+    }
+    .hero h1.in .wi { opacity: 1; filter: none; transform: none; }
+    /* everything else waits for the headline, then follows one by one */
+    .hero.stage .hero-copy, .hero.stage .hero-actions, .hero.stage .promise, .hero.stage .hero-note {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 1s ease, transform 1.1s cubic-bezier(.16,1,.3,1);
+    }
+    .hero.stage.go .hero-copy, .hero.stage.go .hero-actions, .hero.stage.go .promise, .hero.stage.go .hero-note { opacity: 1; transform: none; }
+    .hero.stage.go .hero-copy { transition-delay: 1.3s; }
+    .hero.stage.go .hero-actions { transition-delay: 1.7s; }
+    .hero.stage.go .promise { transition-delay: 2.1s; }
+    .hero.stage.go .hero-note { transition-delay: 2.5s; }
+    /* sections further down: slower, more staggered entrance */
+    .reveal.visible { animation-duration: 1s; animation-delay: calc(var(--d,0) * 140ms); }
+    @media (min-width: 651px) { h1 .swap-word { -webkit-text-stroke: 1.5px var(--text); } }
+  </style>
+  <style id="tweaks-ticket-accents">
+    /* "Start your ticket": white button, thin gold edge, no red */
+    .btn-primary[data-order-open] { background: #f5f5f5; color: #090909; border-color: rgba(245,210,138,.55); box-shadow: none; }
+    .btn-primary[data-order-open]:hover { box-shadow: 0 8px 26px rgba(245,210,138,.14); }
+
+    /* ===== Order form: neutral black + white, only a pale champagne touch (no brown, little gold) ===== */
+    .po-overlay { background: rgba(5,5,5,.76); }
+    .po-modal {
+      --pu: #e3d7bb; --pu-2: #eadfc6; --pu-soft: rgba(255,255,255,.05); --pu-line: rgba(255,255,255,.22);
+      background: radial-gradient(420px 220px at 100% 0%, rgba(255,255,255,.05), transparent 70%), linear-gradient(180deg, #131313, #0c0c0c);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 34px 100px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.05);
+      scrollbar-width: none; -ms-overflow-style: none;   /* no side scroll bar */
+    }
+    .po-modal::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    .po-modal:before {
+      content: ""; position: absolute; left: 28px; right: 28px; top: 0; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(234,223,198,.6), transparent);
+    }
+    .po-title span {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+      font-size: 1.18em; letter-spacing: -.01em; color: var(--pu-2); background: none; -webkit-text-fill-color: currentColor;
+    }
+    .po-sub { color: #b4b4b4; }
+    .po-label { color: #8f8f8f; }
+    .po-label b { color: var(--pu-2); }
+    .po-close { background: #181818; border-color: rgba(255,255,255,.12); }
+
+    .po-opt > span { background: #171717; border-color: rgba(255,255,255,.10); }
+    .po-opt:hover > span { border-color: rgba(255,255,255,.32); background: #1c1c1c; transform: translateY(-1px); }
+    .po-opt input:checked + span {
+      border-color: var(--pu); color: #fff;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      box-shadow: 0 0 0 1px var(--pu), 0 10px 26px -14px rgba(255,255,255,.35);
+    }
+    .po-opt input:checked + span .po-pkg-price b { color: #fff; }
+    .po-pkg-price s { text-decoration-color: rgba(230,57,70,.85); }
+
+    .po-field input, .po-field textarea { background: #171717; border-color: rgba(255,255,255,.10); }
+    .po-field input::placeholder, .po-field textarea::placeholder { color: #777; }
+    .po-field input:focus, .po-field textarea:focus { border-color: var(--pu); box-shadow: 0 0 0 3px rgba(255,255,255,.08); background: #1a1a1a; }
+
+    .po-summary { border: 1px solid rgba(255,255,255,.14); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+    .po-summary .po-label { color: var(--pu-2); }
+    .po-row + .po-row { border-top-color: rgba(255,255,255,.08); }
+    .po-row.total span:last-child { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+    .po-row.total s { -webkit-text-fill-color: var(--muted); text-decoration-color: rgba(230,57,70,.85); }
+
+    /* Submit: dark with a soft gold outline, no fill */
+    .btn.po-cta {
+      background: rgba(255,255,255,.03); color: #fff; border: 1.5px solid #d9c690; box-shadow: none; letter-spacing: .01em;
+    }
+    .btn.po-cta:hover { background: rgba(217,198,144,.12); border-color: #ead9a8; color: #fff; box-shadow: 0 10px 30px -12px rgba(217,198,144,.4); }
+    .po-trust { margin: 12px 0 0; text-align: center; font-size: 12px; color: #c9c9c9; }
+    .po-trust:before { content: "✓"; color: var(--pu-2); margin-right: 7px; font-weight: 700; }
+    .po-hint { color: #8a8a8a; }
+    .po-toast { background: #171717; border-color: rgba(255,255,255,.2); }
+    .po-toast i { background: #e3d7bb; }
+
+    /* serif italic accent words (one word per heading, never the whole line) */
+    .it { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.1em; padding-right: .06em; }
+    h1 .it { font-size: 1.06em; }
+    /* ===== Outlined / scrolling text: no overlapping glyphs, no collisions on small screens ===== */
+    h1 .swap-word, .hero h1 .swap-word { letter-spacing: -.01em; white-space: nowrap; padding: 0 .06em .06em 0; }
+    .track { gap: 0; }
+    .track span { flex: none; letter-spacing: .005em; padding-right: 36px; -webkit-text-stroke-width: .8px; }
+    .track span:after { margin-left: 36px; }
+    .hero-note { line-height: 1.9; text-wrap: balance; padding: 0 8px; }
+    @media (max-width: 900px) { .hero h1 { font-size: clamp(34px, 11vw, 120px); } }
+    @media (max-width: 650px) {
+      .hero h1 { font-size: clamp(32px, 10.5vw, 64px); }
+      .track span { font-size: clamp(18px, 5.6vw, 26px); padding-right: 26px; letter-spacing: .02em; -webkit-text-stroke-width: .6px; }
+      .track span:after { margin-left: 26px; }
+      .hero-note { font-size: 10.5px; letter-spacing: .04em; }
+    }
+
+    /* ===== Cookie notice ===== */
+    .ck { position: fixed; left: 16px; bottom: 16px; z-index: 900; width: min(400px, calc(100% - 32px)); padding: 18px 18px 16px;
+      background: #131313; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      opacity: 0; transform: translateY(16px); visibility: hidden; transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), visibility 0s linear .4s; }
+    .ck.show { opacity: 1; transform: none; visibility: visible; transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+    .ck b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .ck p { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+    .ck-row { display: flex; gap: 8px; }
+    .ck-btn { flex: 1; cursor: pointer; border-radius: 999px; padding: 11px 14px; font: inherit; font-size: 13px; font-weight: 700; border: 1px solid rgba(255,255,255,.16); background: transparent; color: var(--text); transition: background .2s, transform .2s; }
+    .ck-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,.06); }
+    .ck-btn.ck-yes { background: #f5f5f5; color: #090909; border-color: rgba(234,223,198,.7); }
+    .ck-btn.ck-yes:hover { background: #fff; }
+    @media (max-width: 520px) { .ck { left: 10px; right: 10px; bottom: 10px; width: auto; } }
+  </style>
 </head>
 <body>
   <div class="sale" id="sale"><span class="sale-badge">70% OFF</span><span>Starter, Standard and Premium are 70% off until <b>1 March 2027</b></span><a href="#pricing">See sale prices</a></div>
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#home" aria-label="Cookie's Websites home">
-        <span class="brand-mark">C.</span><span>Cookie's Websites</span>
+        <span>Cookie's Websites</span>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#services">Services</a>
@@ -459,10 +758,9 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="hero stage" id="home">
       <div class="wrap">
-        <span class="eyebrow"><span class="dot"></span> Delivered in 5–24 hours · Independent website design</span>
-        <h1>Websites made<br>to <span class="swap-word sw" id="swapWord">stand out.</span></h1>
+        <h1><em class="it">Websites</em> made<br>to <span class="swap-word sw" id="swapWord">stand out.</span></h1>
         <p class="hero-copy">Custom websites with a clean look, thoughtful details, and smooth interactions, delivered in 5–24 hours. Pick a package, send us your idea on Discord, and we'll build it.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Order on Discord ↗</a>
@@ -481,12 +779,12 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
       <div class="orn o3" style="right:27%;--l:50px;--s:26px;--c:#d9a441;--t:-2.1s" aria-hidden="true"><i></i></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="track"><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>5–24 hour delivery</span><span>Custom design</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Your vision</span><span>5–24 hour delivery</span></div></div>
+    <div class="marquee" aria-hidden="true"><div class="track"><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span><span>Frontend development</span><span>Website animations</span><span>Responsive layouts</span></div></div>
 
     <section class="section" id="services">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">What we do</div><h2>Simple idea.<br>Careful execution.</h2></div>
+          <div><div class="kicker">What we do</div><h2>Simple idea.<br>Careful <em class="it">execution.</em></h2></div>
           <p class="section-intro">We focus on the visual side of the web: useful layouts, a consistent style, and details that make a site feel finished.</p>
         </div>
         <div class="grid-3">
@@ -500,7 +798,7 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     <section class="section" id="concepts">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">Concept projects</div><h2>See each level<br>in action.</h2></div>
+          <div><div class="kicker">Concept projects</div><h2>See each level<br>in <em class="it">action.</em></h2></div>
           <p class="section-intro">Three live concept sites we designed ourselves, one for each package level. Open them on your phone and your computer to see the layout, motion, and detail you would get.</p>
         </div>
         <div class="concepts">
@@ -536,7 +834,7 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     <section class="section" id="pricing">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">Straightforward pricing</div><h2>Choose your level.</h2></div>
+          <div><div class="kicker">Straightforward pricing</div><h2>Choose your <em class="it">level.</em></h2></div>
           <p class="section-intro">Every package is a one-time payment. Here is exactly what you get at each level, and what is never included.</p>
         </div>
         <div class="pricing">
@@ -593,7 +891,7 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     <section class="section" id="process">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">Our process</div><h2>How we work,<br>start to finish.</h2></div>
+          <div><div class="kicker">Our process</div><h2>How we work,<br>start to <em class="it">finish.</em></h2></div>
           <p class="section-intro">You always know what happens next, what it costs, and what you will receive. Here are the five steps, and what we commit to along the way.</p>
         </div>
         <div class="how">
@@ -614,7 +912,7 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
               <li>One place for everything: all requests and support go through tickets</li>
               <li>Honest limits: we don't promise traffic, rankings, or sales</li>
             </ul>
-            <a class="btn btn-primary" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Start your ticket ↗</a>
+            <button class="btn btn-primary" type="button" data-order-open>Start your ticket ↗</button>
           </aside>
         </div>
       </div>
@@ -623,7 +921,7 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="kicker">Good to know</div><h2>Payment, delivery<br>and revisions.</h2></div>
+          <div><div class="kicker">Good to know</div><h2>Payment, delivery<br>and <em class="it">revisions.</em></h2></div>
           <p class="section-intro">The most common questions, answered before you order.</p>
         </div>
         <div class="faq">
@@ -640,27 +938,6 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
         </div>
       </div>
     </section>
-
-    <section class="section" id="order">
-      <div class="wrap">
-        <div class="cta reveal">
-          <div>
-            <div class="kicker">Order on Discord</div>
-            <h2>Ready? Open a ticket<br>and send your idea.</h2>
-            <ol class="order-steps"><li>Join our Discord</li><li>Open a support ticket</li><li>Paste your brief and pick a package</li></ol>
-          </div>
-          <a class="btn btn-primary btn-lg" href="https://discord.gg/SCV5zdH4wt" target="_blank" rel="noopener">Join Discord and order ↗</a>
-          <form class="brief" id="brief" novalidate>
-            <label class="brief-label" for="idea">Quick start: describe your idea and copy a ready-to-paste message for your ticket.</label>
-            <div class="brief-row">
-              <input id="idea" type="text" maxlength="200" autocomplete="off" placeholder="e.g. dark portfolio site with lots of motion">
-              <button class="btn btn-primary brief-btn" id="copyBrief" type="submit" data-no-roll><span class="sw" id="briefLabel">Copy my brief</span><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            </div>
-            <p class="brief-msg" id="briefMsg" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -669,6 +946,62 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
       <span>Happy holidays 🎄 · Custom websites · Frontend development · Animations</span>
     </div>
   </footer>
+
+  <!-- "Start your project" order modal -->
+  <div class="po-overlay" id="poOverlay" aria-hidden="true">
+    <div class="po-modal" id="poModal" role="dialog" aria-modal="true" aria-labelledby="poTitle" tabindex="-1">
+      <button class="po-close" id="poClose" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
+      <div class="po-head">
+        <p class="po-title" id="poTitle" role="heading" aria-level="2">Start your <span>project.</span></p>
+        <p class="po-sub">Have an idea? Let's bring it to life.</p>
+      </div>
+      <form id="poForm" novalidate autocomplete="off">
+        <fieldset class="po-step" id="poTypeStep">
+          <legend class="po-label"><b>01</b> / Website type</legend>
+          <div class="po-chips">
+            <label class="po-opt"><input type="radio" name="poType" value="Business"><span>Business</span></label>
+            <label class="po-opt"><input type="radio" name="poType" value="Portfolio"><span>Portfolio</span></label>
+            <label class="po-opt"><input type="radio" name="poType" value="Gaming"><span>Gaming</span></label>
+            <label class="po-opt"><input type="radio" name="poType" value="Other"><span>Other</span></label>
+          </div>
+          <p class="po-error">Please choose a website type.</p>
+        </fieldset>
+        <fieldset class="po-step">
+          <legend class="po-label"><b>02</b> / Package</legend>
+          <div class="po-pkgs" id="poPkgs"></div>
+        </fieldset>
+        <fieldset class="po-step">
+          <legend class="po-label"><b>03</b> / Project details</legend>
+          <div class="po-fields">
+            <div class="po-field" id="poColorField">
+              <input id="poColor" type="text" maxlength="60" placeholder="Preferred color scheme (e.g. black &amp; gold)" aria-label="Preferred color scheme">
+              <p class="po-error">Tell us which colors you like.</p>
+            </div>
+            <div class="po-field" id="poDescField">
+              <textarea id="poDesc" maxlength="500" placeholder="Short project description" aria-label="Short project description"></textarea>
+              <p class="po-error">Add a short description of your project.</p>
+            </div>
+            <div class="po-field">
+              <input id="poRef" type="text" maxlength="200" inputmode="url" placeholder="Reference website (optional)" aria-label="Reference website (optional)">
+            </div>
+          </div>
+        </fieldset>
+        <div class="po-summary" aria-live="polite">
+          <span class="po-label">Order summary</span>
+          <div class="po-row"><span>Website type</span><span id="poSumType">Not selected</span></div>
+          <div class="po-row"><span>Selected package</span><span id="poSumPkg">—</span></div>
+          <div class="po-row total"><span>Total price</span><span id="poSumTotal">—</span></div>
+        </div>
+        <button class="btn po-cta" id="poSubmit" type="submit" data-no-roll>Copy &amp; go to Discord ↗</button>
+        <p class="po-trust">Price and scope are confirmed in your ticket before any work begins.</p>
+        <p class="po-hint" id="poHint">Tap the button: we copy your order message and open Discord. Then open a ticket and paste it in.</p>
+        <div class="po-fallback" id="poFallback">
+          <textarea id="poFallbackText" readonly aria-label="Order message to copy manually"></textarea>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="po-toast" id="poToast" role="status" aria-live="polite"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span id="poToastText"></span></div>
 
   <canvas id="confetti" aria-hidden="true"></canvas>
   <script>
@@ -727,9 +1060,10 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     const h1 = document.querySelector('h1');
     if (!reduce) {
       document.querySelectorAll('h1, h2').forEach(split);
-      requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('in')));
+      setTimeout(() => h1.classList.add('in'), 800); // headline: 200ms sooner
+      setTimeout(() => document.querySelector('.hero').classList.add('go'), 1000);
       const words = ['turn heads.', 'get noticed.', 'feel festive.', 'stand out.']; let k = 0;
-      setInterval(() => { if (!document.hidden) swapText($('swapWord'), words[k++ % words.length]); }, 2800);
+      setTimeout(() => setInterval(() => { if (!document.hidden) swapText($('swapWord'), words[k++ % words.length]); }, 2800), 3200);
     }
 
     // confetti
@@ -785,33 +1119,6 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // brief form: success check + error shake
-    const form = $('brief'), idea = $('idea'), btn = $('copyBrief'), lab = $('briefLabel'), msg = $('briefMsg');
-    let timer;
-    function state(s, label, text) {
-      clearTimeout(timer);
-      form.classList.remove('ok', 'err'); void form.offsetWidth;
-      form.classList.add(s); swapText(lab, label); msg.textContent = text;
-      timer = setTimeout(() => { form.classList.remove('ok', 'err'); swapText(lab, 'Copy my brief'); msg.textContent = ''; }, 2800);
-    }
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const v = idea.value.trim();
-      if (!v) { state('err', 'Add your idea', 'Tell us a little about your website first.'); idea.focus(); return; }
-      const text = `Hi! I'd like a website: ${v}\n\nPreferred colors / examples / pages / effects: `;
-      try { await navigator.clipboard.writeText(text); }
-      catch {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
-        let ok = false; try { ok = document.execCommand('copy'); } catch {}
-        ta.remove();
-        if (!ok) { state('err', "Couldn't copy", 'Copy failed. Please select the text and copy it manually.'); return; }
-      }
-      const r = btn.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height / 2, 120);
-      state('ok', 'Copied!', 'Paste it into a support ticket on our Discord.');
-    });
-
     // scroll bar, hero glow, card spotlight + tilt
     document.body.insertAdjacentHTML('afterbegin', '<div id="bar"></div>');
     const bar = $('bar');
@@ -860,6 +1167,294 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     });
     const sale = document.getElementById('sale');
     if (sale && new Date() >= new Date(2027, 2, 2)) sale.remove();
+  })();
+  </script>
+  <script id="order-modal-js">
+  // "Start your project" order modal: opens from the pricing / order buttons, builds a Discord order message
+  (() => {
+    // Change this to your ticket channel link (https://discord.com/channels/SERVER_ID/CHANNEL_ID) if you have one.
+    const DISCORD_URL = 'https://discord.gg/SCV5zdH4wt';
+    const DEFAULT_PACKAGE = 'Standard';
+
+    const $ = id => document.getElementById(id);
+    const overlay = $('poOverlay'), modal = $('poModal'), form = $('poForm'), pkgBox = $('poPkgs');
+    const toast = $('poToast'), toastText = $('poToastText'), hint = $('poHint');
+    const hintDefault = hint.textContent;
+    if (!overlay || !form) return;
+
+    // ---- packages: read live from the existing pricing cards so prices always match ----
+    const PACKAGES = {};
+    document.querySelectorAll('.price-card').forEach(card => {
+      const tier = card.querySelector('.tier'), num = card.querySelector('.num');
+      if (!tier || !num) return;
+      const name = tier.textContent.split('/').pop().trim();
+      const isCustom = !!card.querySelector('.price small');
+      const was = card.querySelector('.was:not([aria-hidden="true"])');
+      PACKAGES[name] = {
+        name, custom: isCustom,
+        price: '€' + num.textContent.trim() + (isCustom ? '+' : ''),
+        regular: was ? was.textContent.trim() : ''
+      };
+    });
+    if (!Object.keys(PACKAGES).length) {
+      [['Starter', '7.50', '€25'], ['Standard', '13.50', '€45'], ['Premium', '22.50', '€75'], ['Custom', '100+', '']]
+        .forEach(([n, p, r]) => PACKAGES[n] = { name: n, custom: n === 'Custom', price: '€' + p, regular: r });
+    }
+    const pctOff = p => {
+      const a = parseFloat(p.price.replace(/[^\d.]/g, '')), b = parseFloat(p.regular.replace(/[^\d.]/g, ''));
+      return a && b && b > a ? Math.round((1 - a / b) * 100) : 0;
+    };
+
+    // ---- render package options ----
+    Object.values(PACKAGES).forEach(p => {
+      const l = document.createElement('label'); l.className = 'po-opt';
+      const i = document.createElement('input'); i.type = 'radio'; i.name = 'poPkg'; i.value = p.name;
+      const s = document.createElement('span');
+      const n = document.createElement('span'); n.className = 'po-pkg-name'; n.textContent = p.name;
+      const pr = document.createElement('span'); pr.className = 'po-pkg-price';
+      const b = document.createElement('b'); b.textContent = p.price; pr.append(b);
+      if (p.regular) { const st = document.createElement('s'); st.textContent = p.regular; pr.append(st); }
+      s.append(n, pr); l.append(i, s); pkgBox.append(l);
+    });
+
+    // ---- helpers ----
+    const val = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+    const color = $('poColor'), desc = $('poDesc'), ref = $('poRef');
+
+    function updateSummary() {
+      const type = val('poType'), p = PACKAGES[val('poPkg')];
+      $('poSumType').textContent = type || 'Not selected';
+      $('poSumPkg').textContent = p ? p.name : '—';
+      const t = $('poSumTotal'); t.textContent = '';
+      if (p) {
+        if (p.regular) { const s = document.createElement('s'); s.textContent = p.regular; t.append(s); }
+        t.append(p.price);
+      } else t.textContent = '—';
+    }
+    form.addEventListener('change', e => {
+      if (e.target.name === 'poType') $('poTypeStep').classList.remove('has-error');
+      updateSummary();
+    });
+    [[color, 'poColorField'], [desc, 'poDescField']].forEach(([el, id]) =>
+      el.addEventListener('input', () => $(id).classList.remove('has-error')));
+
+    function selectPackage(name) {
+      const r = form.querySelector(`input[name="poPkg"][value="${name}"]`);
+      if (r) r.checked = true;
+      updateSummary();
+    }
+
+    // ---- scroll lock (compensates scrollbar width to avoid layout shift) ----
+    function lock() {
+      const gap = innerWidth - document.documentElement.clientWidth;
+      document.body.style.paddingRight = gap > 0 ? gap + 'px' : '';
+      document.documentElement.classList.add('po-lock');
+    }
+    function unlock() {
+      document.documentElement.classList.remove('po-lock');
+      document.body.style.paddingRight = '';
+    }
+    // iOS: stop the page behind the backdrop from rubber-banding
+    overlay.addEventListener('touchmove', e => { if (e.target === overlay) e.preventDefault(); }, { passive: false });
+
+    // ---- open / close ----
+    let lastFocus = null, isOpen = false;
+    function open(pkgName) {
+      lastFocus = document.activeElement;
+      if (pkgName && PACKAGES[pkgName]) selectPackage(pkgName);
+      else if (!val('poPkg')) selectPackage(PACKAGES[DEFAULT_PACKAGE] ? DEFAULT_PACKAGE : Object.keys(PACKAGES)[0]);
+      else updateSummary();
+      hint.textContent = hintDefault; $('poFallback').classList.remove('show');
+      lock(); overlay.setAttribute('aria-hidden', 'false');
+      void overlay.offsetWidth;
+      overlay.classList.add('is-open'); isOpen = true;
+      modal.scrollTop = 0;
+      setTimeout(() => modal.focus({ preventScroll: true }), 30);
+    }
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      overlay.classList.remove('is-open'); overlay.setAttribute('aria-hidden', 'true');
+      setTimeout(() => { if (!isOpen) unlock(); }, 280);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    $('poClose').addEventListener('click', close);
+    let downOnBackdrop = false;
+    overlay.addEventListener('mousedown', e => { downOnBackdrop = e.target === overlay; });
+    overlay.addEventListener('touchstart', e => { downOnBackdrop = e.target === overlay; }, { passive: true });
+    overlay.addEventListener('click', e => { if (downOnBackdrop && e.target === overlay) close(); downOnBackdrop = false; });
+    document.addEventListener('keydown', e => {
+      if (!isOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...modal.querySelectorAll('button, input, textarea, a[href]')]
+        .filter(el => !el.disabled && el.offsetParent !== null && !(el.type === 'radio' && !el.checked && form.querySelector(`input[name="${el.name}"]:checked`)));
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === modal)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // ---- hook up the existing Discord / order buttons ----
+    // Pricing buttons preselect their package; other "order" buttons open with the default package.
+    document.querySelectorAll('.price-card').forEach(card => {
+      const t = card.querySelector('.tier'), b = card.querySelector('a.btn');
+      if (t && b) b.dataset.package = t.textContent.split('/').pop().trim();
+    });
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const opener = e.target.closest('[data-order-open]'); // plain buttons (e.g. "Start your ticket") that only open the form
+      if (opener) { e.preventDefault(); open(opener.dataset.package); return; }
+      const a = e.target.closest('a[href*="discord.gg"]');
+      if (!a || a.closest('#poOverlay') || /example/i.test(a.textContent)) return; // "Browse examples" stays a normal link
+      e.preventDefault();
+      open(a.dataset.package);
+    });
+
+    // ---- validation ----
+    function validate() {
+      let first = null;
+      const bad = (el, focusEl) => { el.classList.add('has-error'); if (!first) first = focusEl; };
+      if (!val('poType')) bad($('poTypeStep'), form.querySelector('input[name="poType"]'));
+      if (!color.value.trim()) bad($('poColorField'), color);
+      if (!desc.value.trim()) bad($('poDescField'), desc);
+      if (first) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      return !first;
+    }
+
+    // ---- message + clipboard ----
+    function buildMessage() {
+      const p = PACKAGES[val('poPkg')], off = pctOff(p);
+      const pkgLine = p.custom ? `${p.name} (from ${p.price.replace('+', '')}, final quote in ticket)`
+        : `${p.name} (${p.price}${p.regular ? `, regular ${p.regular}, ${off}% off` : ''})`;
+      return [
+        '🛒 **New website order**',
+        '',
+        `**Website type:** ${val('poType')}`,
+        `**Package:** ${pkgLine}`,
+        `**Total:** ${p.custom ? p.price + ' (confirmed in ticket)' : p.price}`,
+        '',
+        `**Preferred color scheme:** ${color.value.trim()}`,
+        `**Project description:** ${desc.value.trim()}`,
+        `**Reference website:** ${ref.value.trim() || 'None'}`
+      ].join('\n');
+    }
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.append(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand('copy'); } catch {}
+      ta.remove(); return ok;
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+    let toastTimer;
+    function notify(text, error) {
+      clearTimeout(toastTimer);
+      toastText.textContent = text; toast.classList.toggle('error', !!error);
+      void toast.offsetWidth; toast.classList.add('show');
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!validate()) return;
+      const text = buildMessage();
+      const copied = copyText(text);               // start copying inside the click gesture
+      const win = window.open(DISCORD_URL, '_blank'); // and open Discord in the same gesture (avoids pop-up blockers)
+      if (win) win.opener = null;
+      copied.then(ok => {
+        if (ok) {
+          notify('Copied! Now open a ticket in Discord and paste it in.');
+          if (win) close();
+          else hint.innerHTML = 'Pop-up blocked. <a href="' + DISCORD_URL + '" target="_blank" rel="noopener">Open Discord ↗</a>';
+        } else {
+          $('poFallbackText').value = text; $('poFallback').classList.add('show');
+          $('poFallbackText').focus(); $('poFallbackText').select();
+          notify("Couldn't copy automatically. Copy the message below.", true);
+        }
+      });
+    });
+  })();
+  </script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="po-motion-blur" x="0" y="-3%" width="100%" height="106%" color-interpolation-filters="sRGB"><feGaussianBlur id="po-mb" stdDeviation="0 0"/></filter></svg>
+  <script id="smooth-scroll">
+  // Smooth, eased mouse-wheel scrolling + a very subtle vertical motion blur while the page is moving fast.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    const maxY = () => Math.max(0, root.scrollHeight - innerHeight);
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    // ---- eased wheel scrolling (mouse wheels only; trackpads and touch keep their native momentum) ----
+    let target = scrollY, cur = scrollY, written = scrollY, raf = 0, last = 0;
+    const write = y => { root.style.scrollBehavior = 'auto'; scrollTo(0, y); root.style.scrollBehavior = ''; written = y; };
+    function tick(now) {
+      const dt = Math.min(50, now - last || 16.7); last = now;
+      const k = 1 - Math.pow(1 - 0.11, dt / 16.7);
+      cur += (target - cur) * k;
+      if (Math.abs(target - cur) < .4) { cur = target; write(cur); raf = 0; return; }
+      write(cur); raf = requestAnimationFrame(tick);
+    }
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || e.defaultPrevented || e.deltaX || root.classList.contains('po-lock')) return;
+      if (e.target.closest && e.target.closest('textarea, input, .po-modal')) return;
+      const mode = e.deltaMode;
+      if (mode === 0 && Math.abs(e.deltaY) < 50) return;      // small pixel deltas = trackpad: leave native
+      e.preventDefault();
+      if (!raf) { cur = target = scrollY; last = 0; }
+      const d = mode === 1 ? e.deltaY * 40 : mode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      target = clamp(target + d, 0, maxY());
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: false });
+    // anything else that moves the page (anchors, keyboard, scrollbar drag) takes over from the eased scroll
+    addEventListener('scroll', () => {
+      if (raf && Math.abs(scrollY - written) > 3) { cancelAnimationFrame(raf); raf = 0; }
+      if (!raf) cur = target = scrollY;
+    }, { passive: true });
+
+    // ---- subtle vertical motion blur, proportional to scroll speed ----
+    const MAX = 1.3;                                   // px, at very high speed
+    const els = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean);
+    const fe = document.getElementById('po-mb');
+    let lastY = scrollY, lastT = 0, blur = 0, looping = false, applied = false;
+    function apply(b) {
+      if (b > .05) {
+        fe.setAttribute('stdDeviation', '0 ' + b.toFixed(2));
+        if (!applied) { els.forEach(el => el.style.filter = 'url(#po-motion-blur)'); applied = true; }
+      } else if (applied) { els.forEach(el => el.style.filter = ''); applied = false; }
+    }
+    function loop(now) {
+      const dt = Math.max(1, now - lastT); lastT = now;
+      const y = scrollY, v = Math.abs(y - lastY) * (16.7 / dt); lastY = y;
+      const want = clamp((v - 6) * .028, 0, MAX);
+      blur += (want - blur) * (want > blur ? .35 : .16);
+      apply(blur);
+      if (blur > .04 || v > .2) requestAnimationFrame(loop); else { looping = false; apply(0); }
+    }
+    addEventListener('scroll', () => {
+      if (looping || document.hidden) return;
+      looping = true; lastT = performance.now(); requestAnimationFrame(loop);
+    }, { passive: true });
+  })();
+  </script>
+  <div class="ck" id="ckBanner" role="dialog" aria-label="Cookie notice">
+    <b>Cookies</b>
+    <p>We use cookies to keep the site working and to improve your experience.</p>
+    <div class="ck-row"><button class="ck-btn ck-yes" id="ckYes" type="button">Allow cookies</button><button class="ck-btn" id="ckNo" type="button">No thanks</button></div>
+  </div>
+  <script>
+  (() => {
+    const box = document.getElementById('ckBanner'); let saved = null;
+    try { saved = localStorage.getItem('cookieChoice'); } catch (e) {}
+    if (!saved) setTimeout(() => box.classList.add('show'), 1800);
+    const pick = v => { try { localStorage.setItem('cookieChoice', v); } catch (e) {} box.classList.remove('show'); };
+    document.getElementById('ckYes').addEventListener('click', () => pick('allowed'));
+    document.getElementById('ckNo').addEventListener('click', () => pick('declined'));
   })();
   </script>
 </body>
