@@ -707,6 +707,23 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     /* serif italic accent words (one word per heading, never the whole line) */
     .it { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.1em; padding-right: .06em; }
     h1 .it { font-size: 1.06em; }
+    /* ===== Swap word fixes ===== */
+    /* give the glyphs room below the baseline so the "g" tail is painted by the shimmer too */
+    h1 .swap-word, .hero h1 .swap-word { line-height: 1.1; padding-bottom: .2em; margin-bottom: -.2em; }
+    /* phones: solid shimmering letters instead of see-through outlines (outlines show glyph overlaps like "d" -> "o|") */
+    @media (max-width: 650px) {
+      h1 .swap-word, .hero h1 .swap-word {
+        -webkit-text-stroke: 0; letter-spacing: 0;
+        -webkit-text-fill-color: transparent; color: transparent;
+        background: linear-gradient(100deg, #b9b9b9 38%, #ffffff 50%, #b9b9b9 62%) 100% 0 / 250% 100% no-repeat;
+        -webkit-background-clip: text; background-clip: text;
+      }
+      /* smaller sale bar */
+      .sale { font-size: 10.5px; gap: 6px 8px; padding: 7px 12px; line-height: 1.35; }
+      .sale-badge { font-size: 9px; padding: 2px 7px; }
+    }
+    /* the wrapper that masks the word-by-word reveal was clipping the tail of the "g"; let the swap word's wrapper overflow */
+    .w:has(.swap-word) { overflow: visible; padding-bottom: .3em; margin-bottom: -.3em; }
     /* ===== Outlined / scrolling text: no overlapping glyphs, no collisions on small screens ===== */
     h1 .swap-word, .hero h1 .swap-word { letter-spacing: -.01em; white-space: nowrap; padding: 0 .06em .06em 0; }
     .track { gap: 0; }
@@ -1456,6 +1473,9 @@ details { border-color: var(--line); } details:hover, details[open] { border-col
     document.getElementById('ckYes').addEventListener('click', () => pick('allowed'));
     document.getElementById('ckNo').addEventListener('click', () => pick('declined'));
   })();
+  </script>
+  <script>
+  document.querySelectorAll('.swap-word').forEach(el => { const w = el.closest('.w'); if (w) { w.style.overflow = 'visible'; w.style.paddingBottom = '.3em'; w.style.marginBottom = '-.3em'; } });
   </script>
 </body>
 </html>
