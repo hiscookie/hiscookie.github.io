@@ -7,19 +7,19 @@
   <meta name="description" content="Cookie's Websites — custom, responsive websites delivered in 5–24 hours. Packages from €7.50 (70% off until 1 March 2027), ordered through Discord.">
   <title>Cookie's Websites — Websites that look the part, delivered in 5–24 hours</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
       --bg: #090909; --surface: #111111; --surface-2: #171717; --text: #f5f5f5; --muted: #a4a4a4;
       --line: rgba(255,255,255,.12); --gold: #f5f5f5; --gold-2: #a4a4a4; --red: #e63946; --ink: #090909;
-      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --serif: "Bricolage Grotesque", Georgia, "Times New Roman", serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       background: radial-gradient(900px 520px at 88% -6%, rgba(255,255,255,.10), transparent 62%), var(--bg);
     }
     a { color: inherit; text-decoration: none; }
@@ -114,7 +114,7 @@
     .buy { padding-left: 32px; border-left: 1px solid var(--line); }
     .was { color: var(--muted); font-size: 15px; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; min-height: 24px; }
     .price { font-family: var(--serif); font-size: 62px; line-height: 1; letter-spacing: -.02em; margin: 2px 0 6px; }
-    .price small { font-family: Inter, sans-serif; font-size: 20px; color: var(--muted); }
+    .price small { font-family: Manrope, sans-serif; font-size: 20px; color: var(--muted); }
     .once { margin: 0 0 18px; color: var(--muted); font-size: 12px; }
     .save { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 999px; background: rgba(255,255,255,.16); color: var(--gold); font-size: 11px; font-weight: 800; }
     .buy .btn { width: 100%; }
@@ -301,7 +301,7 @@
       background: linear-gradient(90deg, transparent, rgba(240,240,240,.6), transparent);
     }
     .po-title span {
-      font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+      font-family: "Bricolage Grotesque", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
       font-size: 1.18em; letter-spacing: -.01em; color: var(--pu-2); background: none; -webkit-text-fill-color: currentColor;
     }
     .po-sub { color: #b4b4b4; }
@@ -355,7 +355,7 @@
   </style>
 
 <style id="fx">
-:root{--g:#f5d28a;--g2:#d9a441;--r:#e63946;--r2:#ff6b6b;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+:root{--g:#f5d28a;--g2:#d9a441;--r:#e63946;--r2:#ff6b6b;--mono:Manrope,system-ui,sans-serif}
 ::selection{background:var(--g);color:#090909}
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
@@ -444,7 +444,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
 .track span{padding-right:48px;font-family:var(--serif);font-size:clamp(28px,3.8vw,48px);line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.3);white-space:nowrap;transition:color .3s}
 .track span:nth-child(even){font-style:italic}
 .track span:hover{color:var(--text)}
-.track span:after{content:"✦";margin-left:48px;font-family:Inter,sans-serif;font-style:normal;font-size:.4em;vertical-align:middle;color:var(--g2)}
+.track span:after{content:"✦";margin-left:48px;font-family:Manrope,sans-serif;font-style:normal;font-size:.4em;vertical-align:middle;color:var(--g2)}
 
 /* scroll reveal */
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -471,6 +471,112 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
 @media (prefers-reduced-motion:reduce){body:before,.track,.stack .frame{animation:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<style id="scroll">
+h1,h2,.plan h3,.price,.blank b,.track span,.brand,.po-title,.po-title span,.say{font-family:"Bricolage Grotesque",Manrope,sans-serif}
+h1,h2,.plan h3,.price{font-weight:800;letter-spacing:-.035em}
+h1{font-size:clamp(42px,5.4vw,78px)}h1 em,h2 em,.track span,.po-title span{font-style:normal!important}
+.price small{font-family:Manrope,sans-serif}
+main{overflow-x:clip}
+.dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:800;display:flex;align-items:center;gap:20px;padding:12px 12px 12px 20px;border:1px solid rgba(245,210,138,.4);border-radius:999px;background:#131313;line-height:1.35;transform:translateY(160%);visibility:hidden;transition:transform .4s,visibility .4s}
+.dock.show{transform:none;visibility:visible}
+.dock b,.dock small{display:block}.dock s{color:var(--muted);font-weight:500}.dock small{color:var(--muted);font-size:12px}
+@media (max-width:520px){.dock{left:10px;right:10px;justify-content:space-between}}
+
+html{scroll-behavior:smooth}
+body:before{animation:none}
+.stack:before{filter:none}
+.nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(9,9,9,.96)}
+.marquee{-webkit-mask-image:none;mask-image:none;padding:22px 0}
+.track{animation:none!important;will-change:transform}
+.track span{font-size:clamp(38px,7vw,96px);color:rgba(255,255,255,.85)}
+.track.alt span{color:transparent;-webkit-text-stroke:1px rgba(245,210,138,.7)}
+.plan{transform-origin:top center}
+.plans.deck .plan{position:sticky;top:calc(84px + var(--n)*14px)}
+.plan.rec{background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--a),#333 0 50%,var(--g2) 66%,var(--g) 80%,#fff 90%,#333) border-box}
+.js .plan.rv:not(.in){transform:translateY(90px) scale(.92)}
+h2{transform-origin:left bottom}
+@media (max-width:700px){
+.stack{aspect-ratio:1/.8;margin-top:8px}.stack .frame{width:82%}.stack .f2{left:9%}
+.stack .frame-bar span{display:none}.stack .frame-bar em{margin-left:auto}
+.sec-head{margin-bottom:28px}.buy{text-align:center}
+.dock{padding:10px 10px 10px 18px;gap:10px}
+}
+.ck.show~.dock,body.ck-open .dock{visibility:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style id="story-css">
+.story{height:420vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:70px 16px 24px}
+.caps{display:grid;text-align:center}.cap{grid-area:1/1;font-size:clamp(34px,6vw,72px)}
+.world{width:min(760px,100%,90vh);aspect-ratio:16/11;perspective:1200px;container-type:inline-size}
+.rig{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.pc{position:absolute;border-radius:1.8cqw;will-change:transform,opacity}
+.base{inset:0;background:#121212;border:1px solid #333;box-shadow:0 40px 90px #000}
+.nv{left:5%;right:5%;top:6%;height:8%;display:flex;align-items:center;gap:3%;padding:0 3%;background:#1d1d1d}
+.nv b{width:3cqw;height:3cqw;border-radius:50%;background:#f5d28a;margin-right:auto}.nv u{width:8%;height:1cqw;background:#666;border-radius:9px}
+.hd{left:6%;top:21%;font:800 6.6cqw/1.05 "Bricolage Grotesque",sans-serif;color:#fff}
+.art{right:5%;top:19%;width:36%;height:42%;background:linear-gradient(135deg,#f5d28a,#e63946 60%,#3b1d5e)}
+.go{left:6%;top:47%;padding:1.8cqw 4cqw;border-radius:99px;background:#f5d28a;color:#111;font-weight:800;font-size:2.6cqw}
+.c1,.c2,.c3{bottom:6%;width:28%;height:26%;background:linear-gradient(180deg,#292929,#1a1a1a);border:1px solid #3a3a3a}
+.c1{left:5%}.c2{left:36%}.c3{left:67%}
+.orb{position:absolute;border-radius:50%;pointer-events:none}
+.o1{width:46vmax;height:46vmax;left:-18vmax;top:40%;background:radial-gradient(closest-side,#f5d28a26,transparent)}
+.o2{width:38vmax;height:38vmax;right:-14vmax;top:5%;background:radial-gradient(closest-side,#e6394626,transparent)}
+.o3{width:14px;height:14px;right:14%;top:78%;background:#f5d28a}
+.still.story{height:auto}.still .pin{position:static;height:auto;padding:80px 16px}.still .cap:not(:last-child){display:none}
+</style>
+<style id="tidy">
+html,body{overflow-x:clip;max-width:100%;overscroll-behavior-x:none}
+body{background:var(--bg)}
+body:before,.stack:before{display:none}
+.plan.rec{background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--a),#333 0 50%,#999 75%,#fff 90%,#333) border-box}
+.cap{transform-origin:center bottom}
+.pin{gap:3vh}
+.world{width:min(1100px,100%,104vh)}
+.art{background:#232323;border:1px solid #3a3a3a;overflow:hidden}
+.art:before{content:"";position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:#f5f5f5;right:16%;top:16%}
+.art:after{content:"";position:absolute;inset:45% 0 0;background:#4a4a4a;clip-path:polygon(0 100%,0 65%,30% 15%,52% 62%,72% 30%,100% 72%,100% 100%)}
+@media (max-width:700px) and (orientation:portrait){
+.pin{padding:70px 10px 20px}
+.world{width:min(100%,48vh);aspect-ratio:3/4}
+.pc{border-radius:3cqw}
+.nv{height:7%;top:4%}.nv b{width:6cqw;height:6cqw}.nv u{height:2cqw}
+.hd{top:15%;font-size:13cqw}
+.go{top:37%;font-size:5cqw;padding:3cqw 7cqw}
+.art{left:6%;right:6%;width:auto;top:48%;height:27%}
+.c1,.c2,.c3{bottom:4%;height:15%}
+}
+</style>
+<style id="side-css">
+.show{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:56px;width:min(1040px,100%)}
+.show .world{width:min(100%,88vh);justify-self:end}
+.side h3{margin:0;font:800 clamp(28px,3.4vw,44px)/1.08 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.side p{margin:14px 0 0;color:var(--muted);font-size:17px;max-width:340px}
+@media (max-width:900px){
+.show{grid-template-columns:1fr;gap:20px;justify-items:center;text-align:center}
+.show .world{width:min(100%,56vh);justify-self:center}
+.side p{margin:8px auto 0;font-size:14px}.side h3{font-size:26px}
+}
+@media (max-width:700px) and (orientation:portrait){.show .world{width:min(76%,36vh)}}
+</style>
+<style id="side-big">
+.side h3{font-size:clamp(34px,5vw,66px)}
+.side p{font-size:clamp(18px,1.8vw,24px);max-width:420px}
+@media (min-width:601px){
+.show{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;justify-items:stretch;text-align:left;width:min(1140px,100%)}
+.show .world{grid-column:1;grid-row:1;width:min(100%,88vh);justify-self:end}
+.side{grid-column:2;grid-row:1}
+.side p{margin:14px 0 0}
+}
+@media (max-width:600px){.side h3{font-size:34px}.side p{font-size:18px}.show .world{width:min(76%,32vh)}}
+</style>
+<style id="swap-sides">
+@media (min-width:601px){
+.show{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.show .world{grid-column:2;justify-self:start}
+.side{grid-column:1}
+}
+</style>
 </head>
 <body>
   <div class="sale" id="sale"><b>70% off</b> Starter, Standard and Premium until 1 March 2027<span class="left" data-days-left hidden></span></div>
@@ -491,11 +597,11 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
     <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div>
-          <h1>Websites that look the part,<em>delivered in 5–24 hours.</em></h1>
-          <p class="lede">Custom, mobile-ready websites for your <span class="swap" id="swapW">brand</span>. Pick a package, send your idea in a Discord ticket, and we build it.</p>
+          <h1>Your website, live-ready<em>in 5–24 hours.</em></h1>
+          <p class="lede">Custom, mobile-ready websites for your <span class="swap" id="swapW">brand</span>. Send your idea in a Discord ticket and we design and build it. You see the price and scope before any work starts.</p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-primary btn-lg" data-order-open>Order your website</button>
-            <a class="btn btn-ghost btn-lg" href="#pricing">See packages ↓</a>
+            <button type="button" class="btn btn-primary btn-lg" data-order-open>Get my website from €7.50</button>
+            <a class="btn btn-ghost btn-lg" href="#pricing">See live examples ↓</a>
           </div>
           <ul class="assure">
             <li>From €7.50, one-time</li>
@@ -521,12 +627,10 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="track"><span>From €7.50</span><span>70% off until 1 March 2027</span><span>4 free revisions</span><span>Live examples</span><span>One-time payment</span><span>Ordered through Discord</span><span>From €7.50</span><span>70% off until 1 March 2027</span><span>4 free revisions</span><span>Live examples</span><span>One-time payment</span><span>Ordered through Discord</span></div></div>
-
     <section class="section" id="pricing">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Pick a level.<br><em>Open the live example.</em></h2>
+          <h2>See it first.<br><em>Then pick yours.</em></h2>
           <p>Every package is a one-time payment with 4 free revisions. Prices already include the 70% sale until 1 March 2027 (Custom is not part of the sale).</p>
         </div>
 
@@ -546,7 +650,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
               <div class="was">€25</div>
               <div class="price">€7.50</div>
               <p class="once">One-time payment <span class="save">Save €17.50</span></p>
-              <button type="button" class="btn btn-ghost" data-order-open data-package="Starter">Order Starter</button>
+              <button type="button" class="btn btn-ghost" data-order-open data-package="Starter">Start for €7.50</button>
             </div>
           </article>
 
@@ -566,7 +670,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
               <div class="was">€45</div>
               <div class="price">€13.50</div>
               <p class="once">One-time payment <span class="save">Save €31.50</span></p>
-              <button type="button" class="btn btn-primary" data-order-open data-package="Standard">Order Standard</button>
+              <button type="button" class="btn btn-primary" data-order-open data-package="Standard">Get Standard for €13.50</button>
             </div>
           </article>
 
@@ -585,7 +689,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
               <div class="was">€75</div>
               <div class="price">€22.50</div>
               <p class="once">One-time payment <span class="save">Save €52.50</span></p>
-              <button type="button" class="btn btn-ghost" data-order-open data-package="Premium">Order Premium</button>
+              <button type="button" class="btn btn-ghost" data-order-open data-package="Premium">Get Premium for €22.50</button>
             </div>
           </article>
 
@@ -606,6 +710,28 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
         </div>
 
         <p class="more">Want more styles and effects? Mention them when you <button type="button" class="linkbtn" data-order-open>place your order</button>.</p>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-label="How your website comes together">
+      <div class="pin">
+        <div class="caps">
+          <h2 class="cap">You send the idea.</h2>
+          <h2 class="cap">We design every piece.</h2>
+          <h2 class="cap">Yours in 5–24 hours.</h2>
+        </div>
+        <div class="show">
+        <div class="world" aria-hidden="true"><div class="rig">
+          <div class="pc base"></div>
+          <div class="pc nv"><b></b><u></u><u></u><u></u></div>
+          <div class="pc hd">Your brand,<br>online.</div>
+          <div class="pc art"></div>
+          <div class="pc go">Get started</div>
+          <div class="pc c1"></div><div class="pc c2"></div><div class="pc c3"></div>
+        </div></div>
+        <div class="side"><h3>Made to look like you.</h3><p>Your colors, your references, your style. Not happy with a detail? You get 4 free design changes.</p></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg story-cta" data-order-open>Get my website</button>
       </div>
     </section>
 
@@ -633,7 +759,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
 
     <section class="final">
       <div class="wrap final-in">
-        <h2>Have an idea? <em>Send it in a ticket.</em></h2>
+        <h2>70% off ends 1 March. <em>Claim your site.</em></h2>
         <button type="button" class="btn btn-primary btn-lg" data-order-open>Order your website</button>
       </div>
     </section>
@@ -645,6 +771,8 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
       <span>Custom websites, frontend development and animations</span>
     </div>
   </footer>
+
+  <div class="dock" id="dock"><div><b>Standard €13.50 <s>€45</s></b><small>4 free revisions, one-time payment</small></div><button type="button" class="btn btn-primary" data-order-open data-package="Standard">Order now</button></div>
 
   <!-- "Start your project" order modal -->
   <div class="po-overlay" id="poOverlay" aria-hidden="true">
@@ -673,7 +801,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
           <legend class="po-label"><b>03</b> / Project details</legend>
           <div class="po-fields">
             <div class="po-field" id="poColorField">
-              <input id="poColor" type="text" maxlength="60" placeholder="Preferred color scheme (e.g. black &amp; gold)" aria-label="Preferred color scheme">
+              <input id="poColor" type="text" maxlength="60" placeholder="Color scheme (optional, e.g. black &amp; gold)" aria-label="Preferred color scheme">
               <p class="po-error">Tell us which colors you like.</p>
             </div>
             <div class="po-field" id="poDescField">
@@ -837,7 +965,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
       let first = null;
       const bad = (el, focusEl) => { el.classList.add('has-error'); if (!first) first = focusEl; };
       if (!val('poType')) bad($('poTypeStep'), form.querySelector('input[name="poType"]'));
-      if (!color.value.trim()) bad($('poColorField'), color);
+      
       if (!desc.value.trim()) bad($('poDescField'), desc);
       if (first) { first.focus(); first.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
       return !first;
@@ -855,7 +983,7 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
         `**Package:** ${pkgLine}`,
         `**Total:** ${p.custom ? p.price + ' (confirmed in ticket)' : p.price}`,
         '',
-        `**Preferred color scheme:** ${color.value.trim()}`,
+        `**Preferred color scheme:** ${color.value.trim() || 'No preference'}`,
         `**Project description:** ${desc.value.trim()}`,
         `**Reference website:** ${ref.value.trim() || 'None'}`
       ].join('\n');
@@ -1016,6 +1144,111 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
     }).observe(toast, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
   }
   if (tot) new MutationObserver(() => restart(tot, 'pop')).observe(tot, { childList: true });
+})();
+</script>
+<script>
+(() => {
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  const q = s => document.querySelector(s), clamp = v => Math.max(0, Math.min(1, v));
+  const dock = document.getElementById('dock'), final = q('.final'), ck = document.getElementById('ckBanner');
+  const stack = q('.stack'), frames = [...stack.querySelectorAll('.frame')], copy = q('.hero-grid>div');
+  const plans = q('.plans'), cards = [...plans.children], heads = [...document.querySelectorAll('h2')];
+
+  const fit = () => {
+    plans.classList.toggle('deck', !rm && cards.every(c => c.offsetHeight < innerHeight - 140));
+    cards.forEach((c, i) => c.style.setProperty('--n', i));
+  };
+  const paint = () => {
+    const y = scrollY, h = innerHeight, wide = innerWidth > 1040;
+    dock.classList.toggle('show', y > h * .8 && final.getBoundingClientRect().top > h && !ck.classList.contains('show'));
+    if (rm) return;
+    const p = clamp(y / (h * .8));
+    frames.forEach((f, i) => {
+      const d = i - 1;
+      f.style.translate = d * p * (wide ? 90 : 26) + 'px ' + d * p * 50 + 'px';
+      f.style.rotate = d * p * 10 + 'deg';
+      f.style.animation = y > 5 ? 'none' : '';
+    });
+    copy.style.translate = wide ? '0 ' + p * 90 + 'px' : '0 0';
+    copy.style.opacity = wide ? 1 - p * .7 : 1;
+    const deck = plans.classList.contains('deck');
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      const k = deck && next ? clamp(1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top - 14) / c.offsetHeight) : 0;
+      c.style.scale = 1 - k * .07;
+      c.style.filter = k ? 'brightness(' + (1 - k * .55) + ')' : '';
+    });
+    heads.forEach(el => { el.style.scale = .72 + .28 * clamp((h - el.getBoundingClientRect().top) / (h * .5)); });
+  };
+
+  // smooth mouse wheel
+  let goal = scrollY, pos = scrollY, run = 0, prev = 0;
+  const glide = now => {
+    const dt = Math.min(now - prev, 50); prev = now;
+    pos += (goal - pos) * (1 - Math.exp(-dt / 110));
+    const done = Math.abs(goal - pos) < .5;
+    scrollTo({ top: done ? goal : pos, behavior: 'instant' });
+    run = done ? 0 : requestAnimationFrame(glide);
+  };
+  const stop = () => { cancelAnimationFrame(run); run = 0; };
+  if (!rm && matchMedia('(pointer: fine)').matches) addEventListener('wheel', e => {
+    if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || root.classList.contains('po-lock') || e.target.closest('.po-overlay')) return;
+    e.preventDefault();
+    if (!run) goal = pos = scrollY;
+    const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+    goal = Math.max(0, Math.min(root.scrollHeight - innerHeight, goal + e.deltaY * unit));
+    if (!run) { prev = performance.now(); run = requestAnimationFrame(glide); }
+  }, { passive: false });
+  addEventListener('mousedown', stop); addEventListener('keydown', stop); addEventListener('touchstart', stop, { passive: true });
+
+  let busy = false;
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(() => { busy = false; paint(); }); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', () => { fit(); ask(); });
+  addEventListener('load', () => { fit(); ask(); });
+  new MutationObserver(ask).observe(ck, { attributes: true });
+  fit(); paint();
+
+  // live countdown to the real sale end
+  const end = new Date(2027, 2, 1), left = document.querySelector('[data-days-left]');
+  const clock = () => {
+    const s = Math.floor((end - Date.now()) / 1000);
+    if (s <= 0) { left.hidden = true; return; }
+    left.textContent = Math.floor(s / 86400) + 'd ' + Math.floor(s / 3600) % 24 + 'h ' + Math.floor(s / 60) % 60 + 'm ' + s % 60 + 's left';
+  };
+  clock(); setInterval(clock, 1000);
+})();
+</script>
+<script>
+(() => {
+  const story = document.getElementById('story');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { story.classList.add('still'); return; }
+  const rig = story.querySelector('.rig'), caps = [...story.querySelectorAll('.cap')], orbs = [...story.querySelectorAll('.orb')];
+  const cta = story.querySelector('.story-cta');
+  // start offsets per piece: x %, y %, depth px, rotation deg
+  const from = [['.nv',0,-260,260,-8],['.hd',-60,-30,380,-14],['.art',55,-20,460,18],['.go',-90,120,300,-30],['.c1',-70,110,200,-20],['.c2',0,170,340,10],['.c3',70,110,240,22]]
+    .map(a => [story.querySelector(a[0]), ...a.slice(1)]);
+  const clamp = v => Math.max(0, Math.min(1, v)), ease = v => 1 - Math.pow(1 - v, 3);
+  let busy = false;
+  const paint = () => {
+    busy = false;
+    const r = story.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    from.forEach(([el, x, y, z, a], i) => {
+      const k = 1 - ease(clamp((p - .08 - i * .06) / .3));
+      el.style.transform = 'translate3d(' + x * k + '%,' + y * k + '%,' + z * k + 'px) rotate(' + a * k + 'deg)';
+      el.style.opacity = 1 - k * .65;
+    });
+    const flat = ease(clamp(p / .8)), zoom = clamp((p - .82) / .18);
+    rig.style.transform = 'rotateX(' + (1 - flat) * 48 + 'deg) rotateZ(' + (1 - flat) * -16 + 'deg) scale(' + (.72 + flat * .28 + zoom * .06) + ')';
+    const n = p < .3 ? 0 : p < .7 ? 1 : 2;
+    caps.forEach((c, i) => { c.style.transition = 'opacity .35s, translate .35s'; c.style.opacity = i === n ? 1 : 0; c.style.translate = '0 ' + (i - n) * 40 + 'px'; });
+    cta.style.opacity = clamp((p - .75) / .1);
+    cta.style.visibility = p > .75 ? 'visible' : 'hidden';
+    orbs.forEach((o, i) => o.style.translate = '0 ' + (.5 - p) * [30, 60, 130][i] + 'vh');
+  };
+  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  paint();
 })();
 </script>
 </body>
