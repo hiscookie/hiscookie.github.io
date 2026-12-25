@@ -468,7 +468,6 @@ h1 em,h2 em{background:linear-gradient(100deg,#8a8a8a 36%,#f5d28a 46%,#fff 50%,#
 .po-field.has-error input,.po-field.has-error textarea,.po-step.has-error .po-opt>span{border-color:var(--r2)}
 
 @media (max-width:700px){.sale{font-size:11px}}
-@media (prefers-reduced-motion:reduce){body:before,.track,.stack .frame{animation:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <style id="scroll">
@@ -502,7 +501,6 @@ h2{transform-origin:left bottom}
 .dock{padding:10px 10px 10px 18px;gap:10px}
 }
 .ck.show~.dock,body.ck-open .dock{visibility:hidden}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style id="story-css">
 .story{height:420vh}
@@ -575,6 +573,15 @@ body:before,.stack:before{display:none}
 .show{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 .show .world{grid-column:2;justify-self:start}
 .side{grid-column:1}
+}
+</style>
+<style id="phone-tune">
+.story{height:250vh}.story.still{height:auto}
+@media (max-width:700px),(max-height:500px){
+.story{height:200vh}
+.dock{left:auto;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:10px;padding:6px 6px 6px 14px}
+.dock b{font-size:13px}.dock small{display:none}
+.dock .btn{min-height:36px;padding:8px 14px;font-size:13px}
 }
 </style>
 </head>
@@ -1148,7 +1155,7 @@ body:before,.stack:before{display:none}
 </script>
 <script>
 (() => {
-  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
+  const rm = false, root = document.documentElement;
   const q = s => document.querySelector(s), clamp = v => Math.max(0, Math.min(1, v));
   const dock = document.getElementById('dock'), final = q('.final'), ck = document.getElementById('ckBanner');
   const stack = q('.stack'), frames = [...stack.querySelectorAll('.frame')], copy = q('.hero-grid>div');
@@ -1222,7 +1229,6 @@ body:before,.stack:before{display:none}
 <script>
 (() => {
   const story = document.getElementById('story');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { story.classList.add('still'); return; }
   const rig = story.querySelector('.rig'), caps = [...story.querySelectorAll('.cap')], orbs = [...story.querySelectorAll('.orb')];
   const cta = story.querySelector('.story-cta');
   // start offsets per piece: x %, y %, depth px, rotation deg
