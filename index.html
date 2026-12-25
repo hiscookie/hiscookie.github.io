@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Cookie's Websites — custom, responsive websites delivered in 5–24 hours. Packages from €7.50 (70% off until 1 March 2027), ordered through Discord.">
+  <meta name="description" content="Cookie's Websites — custom, responsive websites delivered in 5–24 hours. Packages from €7.50 (70% off until 31 January 2027), ordered through Discord.">
   <title>Cookie's Websites — Websites that look the part, delivered in 5–24 hours</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -579,7 +579,7 @@ body:before,.stack:before{display:none}
 </style>
 </head>
 <body>
-  <div class="sale" id="sale"><b>70% off</b> Starter, Standard and Premium until 1 March 2027<span class="left" data-days-left hidden></span></div>
+  <div class="sale" id="sale"><b>70% off</b> Starter, Standard and Premium until 31 January 2027<span class="left" data-days-left hidden></span></div>
 
   <header class="nav">
     <div class="wrap nav-in">
@@ -631,7 +631,7 @@ body:before,.stack:before{display:none}
       <div class="wrap">
         <div class="sec-head">
           <h2>See it first.<br><em>Then pick yours.</em></h2>
-          <p>Every package is a one-time payment with 4 free revisions. Prices already include the 70% sale until 1 March 2027 (Custom is not part of the sale).</p>
+          <p>Every package is a one-time payment with 4 free revisions. Prices already include the 70% sale until 31 January 2027 (Custom is not part of the sale).</p>
         </div>
 
         <div class="plans">
@@ -748,7 +748,7 @@ body:before,.stack:before{display:none}
 
         <div id="faq">
           <h2>Good to <em>know</em></h2>
-          <details><summary>How does payment work?</summary><p>Every package is a one-time payment, with no subscription: Starter €7.50, Standard €13.50, Premium €22.50, and Custom from €100. Starter, Standard and Premium are 70% off until 1 March 2027 (regular prices €25, €45 and €75); Custom is not part of the sale. We confirm the price and scope with you in your ticket before work begins. If you ask for anything extra, we tell you the cost first and wait for your approval. Once full payment is received, you can use your delivered website for its intended purposes.</p></details>
+          <details><summary>How does payment work?</summary><p>Every package is a one-time payment, with no subscription: Starter €7.50, Standard €13.50, Premium €22.50, and Custom from €100. Starter, Standard and Premium are 70% off until 31 January 2027 (regular prices €25, €45 and €75); Custom is not part of the sale. We confirm the price and scope with you in your ticket before work begins. If you ask for anything extra, we tell you the cost first and wait for your approval. Once full payment is received, you can use your delivered website for its intended purposes.</p></details>
           <details><summary>How long does delivery take, and what do I receive?</summary><p>Websites are delivered within 5–24 hours, depending on complexity and our current workload. Custom projects get a timeline in your ticket before work starts. You receive your website as source code or through a GitHub repository / GitHub Pages.</p></details>
           <details><summary>How do revisions work?</summary><p>Every package includes 4 free design changes. Send them in your ticket within 3 days of delivery. Unused changes expire after that. Completely new designs, major redesigns, new pages and additional features are not free revisions, and neither are changes after the 3 days. We quote these separately and charge nothing until you approve the price.</p></details>
           <details><summary>Can I get a refund or cancel an order?</summary><p>Refunds are generally not available once the finished website has been delivered as source code or through GitHub, so please check your requirements before ordering. If something is wrong, open a support ticket and we'll look into it. To cancel, contact us as soon as possible: cancellation terms depend on how far the project has progressed and on applicable consumer law. None of this overrides your mandatory consumer rights.</p></details>
@@ -759,7 +759,7 @@ body:before,.stack:before{display:none}
 
     <section class="final">
       <div class="wrap final-in">
-        <h2>70% off ends 1 March. <em>Claim your site.</em></h2>
+        <h2>70% off ends 31 January. <em>Claim your site.</em></h2>
         <button type="button" class="btn btn-primary btn-lg" data-order-open>Order your website</button>
       </div>
     </section>
@@ -1031,10 +1031,10 @@ body:before,.stack:before{display:none}
   })();
   </script>
   <script>
-  // Footer year, and the real sale deadline (1 March 2027): shows the days left and hides the sale bar once it has passed.
+  // Footer year, and the real sale deadline (31 January 2027): shows the days left and hides the sale bar once it has passed.
   (() => {
     document.getElementById('year').textContent = new Date().getFullYear();
-    const days = Math.ceil((new Date(2027, 2, 1) - new Date()) / 864e5);
+    const days = Math.ceil((new Date(2027, 1, 1) - new Date()) / 864e5);
     if (days <= 0) { const s = document.getElementById('sale'); if (s) s.style.display = 'none'; return; }
     document.querySelectorAll('[data-days-left]').forEach(el => {
       el.textContent = days + (days === 1 ? ' day left' : ' days left'); el.hidden = false;
@@ -1210,7 +1210,7 @@ body:before,.stack:before{display:none}
   fit(); paint();
 
   // live countdown to the real sale end
-  const end = new Date(2027, 2, 1), left = document.querySelector('[data-days-left]');
+  const end = new Date(2027, 1, 1), left = document.querySelector('[data-days-left]');
   const clock = () => {
     const s = Math.floor((end - Date.now()) / 1000);
     if (s <= 0) { left.hidden = true; return; }
