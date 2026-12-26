@@ -816,9 +816,6 @@ body:before,.stack:before{display:none}
               <p class="po-error">Add a short description of your project.</p>
             </div>
             <div class="po-field">
-              <input id="poDiscord" type="text" maxlength="60" placeholder="Your Discord username (optional)" aria-label="Discord username">
-            </div>
-            <div class="po-field">
               <input id="poRef" type="text" maxlength="200" inputmode="url" placeholder="Reference website (optional)" aria-label="Reference website (optional)">
             </div>
           </div>
@@ -829,9 +826,9 @@ body:before,.stack:before{display:none}
           <div class="po-row"><span>Selected package</span><span id="poSumPkg">—</span></div>
           <div class="po-row total"><span>Total price</span><span id="poSumTotal">—</span></div>
         </div>
-        <button class="btn po-cta" id="poSubmit" type="submit" data-no-roll>Pay securely ↗</button>
-        <p class="po-trust">Secure payment by Stripe. Your receipt arrives by email.</p>
-        <p class="po-hint" id="poHint">Custom quotes go through a Discord ticket.</p>
+        <button class="btn po-cta" id="poSubmit" type="submit" data-no-roll>Copy &amp; go to Discord ↗</button>
+        <p class="po-trust">Price and scope are confirmed in your ticket before any work begins.</p>
+        <p class="po-hint" id="poHint">Tap the button: we copy your order message and open Discord. Then open a ticket and paste it in.</p>
         <div class="po-fallback" id="poFallback">
           <textarea id="poFallbackText" readonly aria-label="Order message to copy manually"></textarea>
         </div>
@@ -1019,32 +1016,9 @@ body:before,.stack:before{display:none}
       toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
     }
 
-    // paste your Worker address here (this is safe to be public)
-    const API = 'https://hiscookiepayment.jokubassakalis.workers.dev';
-    const label = text => { ($('poSubmit').querySelector('.lbl') || $('poSubmit')).textContent = text; };
-    form.addEventListener('change', () => label(val('poPkg') === 'Custom' ? 'Copy & go to Discord ↗' : 'Pay securely ↗'));
-    async function payNow() {
-      $('poSubmit').disabled = true;
-      try {
-        const r = await fetch(API + '/checkout', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ package: val('poPkg'), type: val('poType'), color: color.value, description: desc.value, reference: ref.value, discord: $('poDiscord').value })
-        });
-        const data = await r.json();
-        if (!data.url) throw new Error();
-        location.href = data.url;
-      } catch (err) {
-        notify("Couldn't open payment. Please try again.", true);
-        $('poSubmit').disabled = false;
-      }
-    }
-    addEventListener('pageshow', () => { $('poSubmit').disabled = false; });
-    if (new URLSearchParams(location.search).get('paid') === '1') setTimeout(() => notify('Thank you! Check your email. Your website will be ready within 5–24 hours.'), 500);
-
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!validate()) return;
-      if (!PACKAGES[val('poPkg')].custom) return payNow();
       const text = buildMessage();
       const copied = copyText(text);               // start copying inside the click gesture
       const win = window.open(DISCORD_URL, '_blank'); // and open Discord in the same gesture (avoids pop-up blockers)
